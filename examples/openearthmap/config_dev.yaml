@@ -1,0 +1,91 @@
+# OpenEarthMap public test: the development set (seed 0). config_heldout.yaml differs only in name, output and tiles.list.
+# Paths are relative to this file.
+name: openearthmap-dev
+
+imagery:
+  folder: ../../data/OpenEarthMap_wo_xBD      # the unzipped OpenEarthMap download (Zenodo record 7223446)
+  pattern: "*/images/*.tif"
+  bands: [1, 2, 3]
+
+reference:                                     # OpenEarthMap labels; same relative path with /images/ -> /labels/
+  folder: ../../data/OpenEarthMap_wo_xBD
+  replace: [["/images/", "/labels/"]]
+
+output: ../../work/dev
+
+tiles:
+  size: 512
+  mode: list
+  list: dev_tiles.csv                          # python select_tiles.py <OpenEarthMap_wo_xBD> dev_tiles.csv 48 0
+  names: neutral
+
+patches:
+  segmenter: sam2
+  sam2:
+    model_config: configs/sam2.1/sam2.1_hiera_l.yaml   # resolved inside the sam2 package
+    checkpoint: ../../models/sam2/sam2.1_hiera_large.pt
+    points_per_side: 32
+    points_per_batch: 128
+    pred_iou_thresh: 0.7
+    stability_score_thresh: 0.9
+    box_nms_thresh: 0.7
+    crop_n_layers: 0
+  sam3:
+    enabled: true
+    checkpoint: ../../models/sam3/sam3.pt
+    bpe: ../../models/sam3/bpe_simple_vocab_16e6.txt.gz
+    objects:                                   # kind given in the sam3 hint: prompt words
+      building: [building, roof]
+      vehicle: [car, truck]
+    water_words: [water, river]                # only the sam3_water_pct hint
+  superpixels: {n_segments: 110, compactness: 12, rag_threshold: 4.5, coarse_n_segments: 36, recut_share: 0.10}
+  big_share: 0.15
+  min_px: 60
+  max_patches: 120
+
+render:
+  enlarge: 3
+  context: image                               # the whole source image (about 1000 px) with the tile boxed
+  context_out: 768
+
+batches:
+  patches_per_batch: 450
+
+# The eight OpenEarthMap classes. reference_value = value in the OpenEarthMap label rasters (0 = unlabelled).
+# Colours as in the gold-set pictures the editors saw, except road: white there, dark grey here so it shows on white.
+codes:
+  - {code: BARE,  name: Bareland,         parent: bareland,    colour: "#b0703c", reference_value: 1}
+  - {code: RANGE, name: Rangeland,        parent: rangeland,   colour: "#b8e07a", reference_value: 2}
+  - {code: DEV,   name: Developed space,  parent: developed,   colour: "#9a9a9a", reference_value: 3}
+  - {code: ROAD,  name: Road,             parent: road,        colour: "#4d4d4d", reference_value: 4}
+  - {code: TREE,  name: Tree,             parent: tree,        colour: "#1f7a1f", reference_value: 5}
+  - {code: WATER, name: Water,            parent: water,       colour: "#2a6fdb", reference_value: 6}
+  - {code: AGRI,  name: Agriculture land, parent: agriculture, colour: "#e6c23a", reference_value: 7}
+  - {code: BUILD, name: Building,         parent: building,    colour: "#d62728", reference_value: 8}
+  - {code: UNSURE, name: Cannot tell}
+parents:
+  - {name: bareland,    colour: "#b0703c"}
+  - {name: rangeland,   colour: "#b8e07a"}
+  - {name: developed,   colour: "#9a9a9a"}
+  - {name: road,        colour: "#4d4d4d"}
+  - {name: tree,        colour: "#1f7a1f"}
+  - {name: water,       colour: "#2a6fdb"}
+  - {name: agriculture, colour: "#e6c23a"}
+  - {name: building,    colour: "#d62728"}
+ignore_codes: [UNSURE]
+unsure_codes: [UNSURE]
+
+regularise:                                    # only for the rasters; the public test scored the painted patches
+  buildings: [BUILD]
+  linear: [ROAD]
+  vehicles: []
+
+cost:
+  match: "public_label_test"                   # text every labeller / editor prompt contains: the original test folder name; set yours
+  # USD per million tokens as read from the Claude pricing page on 2026-12-24. Check the current list before use.
+  prices:
+    claude-opus-5-5:   {input: 4,    w5: 5,     w1h: 8,    read: 0.20, output: 20}
+    claude-sonnet-5-5: {input: 2,    w5: 2.5,   w1h: 4,    read: 0.10, output: 10}
+    claude-haiku-5-5:
+      {input: 0.10, w5: 0.125, w1h: 0.20, read: 0.01, output: 0.50,
+       long_prompt: {threshold: 100000, input: 0.50, w5: 0.625, w1h: 1, read: 0.05, output: 2.50}}

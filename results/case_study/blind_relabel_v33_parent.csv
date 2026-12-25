@@ -1,0 +1,15 @@
+set,first label by,first parent class,patches,same parent,share of patches,wilson95_low,wilson95_high,m2,share of m2
+"audit tiles, three sites",all,bare soil / mud,371,305,0.822,0.780,0.858,84234,0.838
+"audit tiles, three sites",all,building,782,663,0.848,0.821,0.871,86894,0.924
+"audit tiles, three sites",all,car,138,136,0.986,0.949,0.996,3587,0.979
+"audit tiles, three sites",all,low vegetation,1290,1160,0.899,0.882,0.914,446630,0.948
+"audit tiles, three sites",all,road / impervious,270,224,0.830,0.780,0.870,61289,0.881
+"audit tiles, three sites",all,tree,1138,1044,0.917,0.900,0.932,342264,0.966
+"audit tiles, three sites",all,water,221,191,0.864,0.813,0.903,102068,0.971
+"test tiles, one site",all,bare soil / mud,273,250,0.916,0.877,0.943,60457,0.944
+"test tiles, one site",all,building,335,274,0.818,0.773,0.856,31632,0.947
+"test tiles, one site",all,car,57,57,1.000,0.937,1.000,1344,1.000
+"test tiles, one site",all,low vegetation,1162,986,0.849,0.827,0.868,517630,0.973
+"test tiles, one site",all,road / impervious,157,136,0.866,0.804,0.911,52979,0.964
+"test tiles, one site",all,tree,2509,2287,0.912,0.900,0.922,669067,0.944
+"test tiles, one site",all,water,69,57,0.826,0.720,0.898,174879,0.985

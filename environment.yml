@@ -1,0 +1,15 @@
+name: agentic-seg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - scikit-image
+  - shapely
+  - rasterio
+  - pillow
+  - pyyaml
+  - matplotlib
+  - pytest
+# For SAM patches add torch with CUDA, SAM 2 and SAM 3 (see requirements.txt).

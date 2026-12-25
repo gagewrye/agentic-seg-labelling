@@ -1,0 +1,14 @@
+# Core: every step except SAM patches (tested with these versions; older recent versions should work)
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+shapely>=2.0
+rasterio>=1.3
+pillow>=10.0
+pyyaml>=6.0
+matplotlib>=3.8      # figures, gold-set pictures
+pytest>=8.0          # smoke test
+
+# SAM patches (GPU), install separately as their projects describe:
+#   torch with CUDA, SAM 2 (facebookresearch/sam2, checkpoint sam2.1_hiera_large.pt),
+#   SAM 3 (facebookresearch/sam3, checkpoint sam3.pt and bpe_simple_vocab_16e6.txt.gz)

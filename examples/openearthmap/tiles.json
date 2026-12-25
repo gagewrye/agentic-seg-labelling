@@ -1,0 +1,10 @@
+{
+ "T029": {"region": "Melbourne, Australia", "image": "melbourne_19.tif", "x": 366, "y": 155, "provider": "City of Melbourne (open data)", "licence": "CC BY 4.0"},
+ "T041": {"region": "Baybay, Philippines", "image": "baybay_33.tif", "x": 89, "y": 340, "provider": "SkyEye (open data)", "licence": "CC BY 4.0"},
+ "T033": {"region": "Mahe, Seychelles", "image": "mahe_7.tif", "x": 252, "y": 319, "provider": "Global Facility for Disaster Reduction and Recovery (Open Cities AI)", "licence": "CC BY 4.0"},
+ "T015": {"region": "Chiang Mai, Thailand", "image": "chiangmai_17.tif", "x": 180, "y": 426, "provider": "UR Field Lab Chiang Mai (open data)", "licence": "CC BY 4.0"},
+ "T040": {"region": "Dar es Salaam, Tanzania", "image": "daressalaam_3.tif", "x": 85, "y": 474, "provider": "Global Facility for Disaster Reduction and Recovery (Open Cities AI)", "licence": "CC BY 4.0"},
+ "T042": {"region": "Western Region, Ghana", "image": "western_19.tif", "x": 229, "y": 82, "provider": "UMaT YouthMappers (open data)", "licence": "CC BY 4.0"},
+ "T034": {"region": "Christchurch, New Zealand", "image": "christchurch_36.tif", "x": 381, "y": 255, "provider": "Land Information New Zealand (via AIRS)", "licence": "CC BY 4.0"},
+ "T045": {"region": "Kagera, Tanzania", "image": "kagera_38.tif", "x": 62, "y": 324, "provider": "WeRobotics (open data)", "licence": "CC BY 4.0"}
+}

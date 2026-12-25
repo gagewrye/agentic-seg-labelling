@@ -1,0 +1,7 @@
+check,guideline,tiles,patches,same_code_by_patch,same_code_by_area,same_parent_by_patch,same_parent_by_area,area_measure
+reproducibility test,4.0,24,1676,0.902,0.952,0.913,0.956,area given the same code by both / area given that code by either
+reproducibility test,3.3 on the same tiles (first label saw the model prior),24,1659,0.879,0.953,0.900,0.963,area given the same code by both / area given that code by either
+reproducibility test,4.1,24,1788,0.919,0.974,0.927,0.978,area given the same code by both / area given that code by either
+reproducibility test,3.3 on the same tiles (first label saw the model prior),24,1776,0.886,0.957,0.895,0.961,area given the same code by both / area given that code by either
+two blind labellers,4.1 (calibration round),32,2492,0.904,0.944,0.924,0.965,share of patch area with the same code
+two blind labellers,"4.2 (validation, tiles not used before)",24,2093,0.91,0.945,0.916,0.949,share of patch area with the same code

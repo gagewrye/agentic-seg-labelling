@@ -1,0 +1,45 @@
+labels,what,share_of_labelled_area
+sbv0,"wrong call, all patches",0.2582
+sbv0,"wrong call, clear patches",0.1693
+sbv0,"wrong call, mixed patches",0.0889
+sbv0,DEV -> BARE,0.0424
+sbv0,DEV -> ROAD,0.0245
+sbv0,RANGE -> BARE,0.0151
+sbv0,RANGE -> TREE,0.0138
+sbv0,AGRI -> RANGE,0.0115
+sbv0,RANGE -> AGRI,0.0114
+sbv0,DEV -> BUILD,0.0074
+sbv0,TREE -> RANGE,0.0059
+sbD1,"wrong call, all patches",0.2236
+sbD1,"wrong call, clear patches",0.1454
+sbD1,"wrong call, mixed patches",0.0782
+sbD1,DEV -> ROAD,0.0251
+sbD1,AGRI -> RANGE,0.0226
+sbD1,RANGE -> TREE,0.0139
+sbD1,RANGE -> AGRI,0.0138
+sbD1,RANGE -> DEV,0.0136
+sbD1,RANGE -> BARE,0.01
+sbD1,BUILD -> DEV,0.0065
+sbD1,DEV -> BARE,0.0062
+sbG1a,"wrong call, all patches",0.2124
+sbG1a,"wrong call, clear patches",0.1361
+sbG1a,"wrong call, mixed patches",0.0762
+sbG1a,AGRI -> RANGE,0.0293
+sbG1a,RANGE -> TREE,0.0268
+sbG1a,RANGE -> DEV,0.0157
+sbG1a,ROAD -> DEV,0.0106
+sbG1a,BUILD -> DEV,0.0096
+sbG1a,RANGE -> BARE,0.0079
+sbG1a,DEV -> ROAD,0.0074
+sbG1a,TREE -> RANGE,0.005
+sbC1a,"wrong call, all patches",0.22
+sbC1a,"wrong call, clear patches",0.1349
+sbC1a,"wrong call, mixed patches",0.0851
+sbC1a,RANGE -> AGRI,0.029
+sbC1a,RANGE -> DEV,0.0169
+sbC1a,DEV -> ROAD,0.0168
+sbC1a,BUILD -> DEV,0.0168
+sbC1a,RANGE -> TREE,0.0115
+sbC1a,TREE -> RANGE,0.01
+sbC1a,AGRI -> RANGE,0.007
+sbC1a,ROAD -> DEV,0.0064

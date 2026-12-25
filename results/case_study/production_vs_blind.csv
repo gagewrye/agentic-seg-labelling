@@ -1,0 +1,3 @@
+set,level,tiles,patches,prod=blind1,prod=blind2,blind1=blind2,prod=both where blind agree,same by area: prod=blind1,prod=blind2,blind1=blind2,prod=both where blind agree
+all,code,48,3920,0.856,0.862,0.901,0.906,0.9,0.908,0.941,0.932
+all,8-class parent,48,3920,0.884,0.89,0.916,0.926,0.941,0.947,0.955,0.966

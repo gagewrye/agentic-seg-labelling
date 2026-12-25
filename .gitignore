@@ -1,0 +1,18 @@
+# data, outputs and model weights stay out of the repository
+data/
+work/
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tif
+*.tiff
+!examples/**/*.tif
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# local settings
+.claude/settings.local.json
+.env
