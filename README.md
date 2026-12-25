@@ -142,9 +142,9 @@ Recommendations, from these single runs:
 - **A guideline is local.** In a private case study the same agents and rules agreed with hand labels on 66% of pixels
   when moved from 0.3 m aerial mosaics to 0.1 m drone imagery of another coast, until a local supplement was written.
 - **Only the Claude Code subagent path was tested.** No API runner is included.
-- **The SAM path of `pipeline patches` was not re-run in this repository** (the GPU was in use). Its code follows the
-  script that made the test's patches; tiles, pictures, agreement, scores, gold-set draws and costs were re-run on the
-  test's files and matched exactly.
+- **Re-run check.** Tiles, pictures, patch maps (48 held-out tiles), agreement, scores, gold-set draws and costs were
+  re-run with this repository's code on the test's files and matched exactly, on the machine and library versions of
+  the test. SAM on other hardware or library versions may give slightly different patches.
 
 ## Repository
 

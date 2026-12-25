@@ -390,8 +390,9 @@ one human labeller measured against another, not above it, at about $0.03-0.25 a
   - `gold` gives both gold-set tile draws;
   - `cost` gives both cost tables;
   - `render` rebuilt the labellers' pictures (`_rgb.png`, `_context.png`) for held-out tiles identical to those used.
-- **Not re-run.** The SAM step was not re-run for this repository, because the GPU was in use. SAM on other hardware or
-  library versions may give slightly different patches.
+  - `patches` (SAM 2.1, superpixels, SAM 3) rebuilt the patch maps of all 48 held-out tiles identical to those used, on
+    the machine and library versions of the test. The development set was not rebuilt. SAM on other hardware or library
+    versions may give slightly different patches.
 - **Agent steps.** Repeated agent runs will differ.
 - **Task sheets, guidelines and prompts.** Every guideline version and the exact task sheets are in
   `prompts/openearthmap/`, and the prompt forms in `prompts/PROMPTS.md`.

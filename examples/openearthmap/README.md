@@ -36,8 +36,8 @@ The task sheets and every guideline version of the test are in `prompts/openeart
    ```
    `work/dev/tiles/` and `work/heldout/tiles/` are the labellers' folders; the reference crops go to `work/*/reference/`.
    The picture files of the test (`_rgb.png`, `_context.png`) were rebuilt this way from the dataset and came out
-   identical. The patch maps were not rebuilt here (no GPU was free); SAM on another GPU or library version may give
-   slightly different patches.
+   identical, and so did the patch maps of the 48 held-out tiles (same machine and library versions as the test). SAM on
+   another GPU or library version may give slightly different patches.
 5. Label, following `ORCHESTRATION.md`: round 0 with `prompts/openearthmap/guidelines/GUIDE_v0.md` (passes `r0a`,
    `r0b`), `python -m pipeline agree`, an editor per arm, the next round, and one held-out pass per final guideline.
 6. Only when all labelling is done, score:
