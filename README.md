@@ -2,7 +2,7 @@
 
 Label pixels in an image using SAM and LLM agents. 
 
-Given a reference labelling guideline, agents can run in parallel, label data, flag potential mistakes or points of confusion, and refine the guideline.
+Given a reference labelling guideline, agents can label data, flag potential mistakes or points of confusion, and refine the guideline.
 
 On a public test (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.723 pixel accuracy to a hand labelled reference.
 Blind agreement between agent labelers (90%) was also much higher than agreement between human labelers (78%), indicating more consistent (though not necessarily correct) application of guidelines. 
