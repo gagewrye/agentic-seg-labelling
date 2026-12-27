@@ -4,9 +4,11 @@ Label pixels in an image using SAM and LLM agents.
 
 Given a reference labelling guideline, agents can label data, flag potential mistakes or points of confusion, and refine the guideline.
 
-On a public test (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.723 pixel accuracy to a hand labelled reference.
+On a public test (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.746 pixel accuracy to a hand labelled reference, from 0.709 with the published class definitions alone. The best score the image patches allow is 0.831.
 Blind agreement between agent labelers (90%) was also much higher than agreement between human labelers (78%), indicating more consistent (though not necessarily correct) application of guidelines. 
-Accuracy and agreement figures scaled with the strength of the reviewer and labeler models.
+Accuracy and agreement figures scaled with the strength of the labeler model.
+
+Most of the gain came from the guideline settling one convention that the class definitions leave open: bare ground between buildings counts as developed space. Opus and Sonnet labelers' disagreements were enough for an editor to work that out. Haiku's mostly were not, unless the editor also saw a few gold examples.
 
 
 ## Examples
@@ -70,55 +72,58 @@ python -m pytest tests -q                                             # checks e
 
 ## Choosing models
 
-Held-out tiles, one labelling pass per cell, pixel accuracy / mean IoU (`results/public_test/scores/`), and list-price
-cost of the labelling pass per tile (`results/public_test/cost/cost_usd.csv`, prices of 2026-12-24):
+Held-out tiles, pixel accuracy / mean IoU (`results/public_test/scores/`). Opus and Sonnet have one labelling pass per
+cell; Haiku shows the range over two or three. Gold examples are eight tiles shown to the editor with their reference labels.
+Costs are the list price of a labelling pass per tile, measured on the original runs
+(`results/public_test/cost/cost_usd.csv`, prices of 2026-12-24):
 
-| Labeller | First draft | Own best revision | With the Opus arm T guideline | Cost a tile |
-|---|---|---|---|---|
-| Opus | 0.698 / 0.528 | 0.723 / 0.588 (arm T) | 0.723 / 0.588 | about $0.25 |
-| Sonnet | 0.682 / 0.522 | 0.708 / 0.543 (arm D); 0.717-0.720 / 0.563-0.566 with a random gold set | 0.706 / 0.547 | about $0.12 |
-| Haiku | 0.632 / 0.473 | 0.636 / 0.472 (Haiku editor); 0.682 / 0.520 (Opus editor) | 0.693 / 0.530 | about $0.03 |
-| *two people (dataset authors)* | | | *78% agreement* | |
-| *patch ceiling* | | | *0.831 / 0.725* | |
+| Labeller | No editing | Own editor, best arm | Own editor + gold examples | With Opus's arm T guideline (revised twice) | Cost a tile |
+|---|---|---|---|---|---|
+| Opus | 0.709 / 0.543 | 0.743 / 0.590 (arm T) | 0.745 / 0.627 | 0.746 / 0.600 | about $0.25 |
+| Sonnet | 0.707 / 0.541 | 0.721 / 0.564 (arm D) | 0.729 / 0.570 | 0.738 / 0.594 | about $0.12 |
+| Haiku | 0.623-0.633 / 0.463-0.476 | 0.639-0.646 / 0.467-0.481 (arm T) | 0.670-0.681 / 0.502-0.511; 0.693-0.696 / 0.539-0.541 with an Opus editor | 0.684-0.693 / 0.530-0.532 | about $0.03 |
+| *patch ceiling* | | | | *0.831 / 0.725* | |
 
 ![Held-out pixel accuracy and mean IoU for every guideline and labeller](docs/figures/heldout_scores.png)
 
 ![Held-out accuracy against labelling cost per tile](docs/figures/accuracy_vs_cost.png)
 
+The cost chart shows the original test, where costs were logged. Its accuracies differ from the table, which uses a later rerun.
+
 Recommendations:
 
-- **Put the strongest model on the guideline.** The editor does one short job per round
-  and decided more than the labeller did: with Haiku labelling, an Opus-written revision gained 5 points of accuracy and
-  a Haiku-written one from the same evidence actually made accuracy worse.
-- **Stronger models make better labellers** Opus scored 1.7 points above Sonnet and 3.0 above Haiku, and it was the most consistent (agreement on 0.90-0.92 of
-  patches, Sonnet 0.86-0.91, Haiku 0.82-0.85).
+- **Get the guideline right first.** Scored with developed space and bare land as one class, the gains for Opus and Sonnet
+  nearly vanish. That one rule was most of the improvement, and once it was written down, showing gold examples to the labellers
+  as well added nothing.
+- **Let a strong model find the gaps, or give the editor gold examples.** All four edits of Opus labellers' disagreements
+  found the rule without reference labels, even with a Haiku editor. From Haiku labellers' disagreements, only one of five
+  repeated Opus edits did (0.69, the others 0.62-0.64). Eight gold examples shown to an Opus editor gave 0.69.
+- **Stronger models make better labellers.** With the same guideline Opus scored 0.8 points above Sonnet, which is within noise,
+  and 5 to 6 above Haiku. It was also the most consistent (agreement on 0.90-0.92 of patches, Sonnet 0.86-0.91, Haiku 0.82-0.85).
 - **Use agreement between two blind passes as a quality figure.** Accuracy was roughly halved
   on patches where two labellers disagreed.
 - **Give the editor the disagreement table of two blind labellers**, with or without their notes. One labeller's notes
-  alone (arm S) was the weakest arm for both Opus and Sonnet.
-- **At half the cost, Sonnet with an Opus-written guideline** (0.706), or with a small random gold set shown to the
-  editor (0.717-0.720), comes within about 1 point of Opus.
-- **At a tenth of the cost, Haiku with an Opus-written guideline** reached Opus's first-draft score (0.693 against
-  0.698). Check its files closely: Haiku labellers reported coding small patches from their surroundings without
+  alone (arm S) was the weakest arm for all three labellers.
+- **At half the cost, Sonnet with an Opus-written guideline** (0.738) comes within about 1 point of Opus.
+- **At a tenth of the cost, Haiku with an Opus-written guideline** (0.684-0.693) comes within 2 to 3 points of Opus with no
+  editing (0.709). Check its files closely: Haiku labellers reported coding small patches from their surroundings without
   looking at each, and 3 of 47 files in one pass were malformed JSON.
-
 - **Revise once or twice, not more.** One revision gave the whole gain; a second changed nothing measurable. This is potentially dataset dependent though.
-
 
 ![Accuracy where two blind labellers agree and where they differ](docs/figures/agree_vs_differ.png)
 
 ## Limits
 
-- **Every cell is one run.** Run-to-run spread was not measured; two Sonnet passes with the same guideline differed by
-  up to 0.58 points. Differences of about 1 point (arm D against arm T, for example) are not a ranking.
+- **Most cells are one run.** Two Haiku passes with the same guideline differed by 0.2 to 1.7 points and two Sonnet passes
+  by up to 0.58; Opus was not repeated. Repeated edits from the same evidence varied more. Differences of about 1 point
+  (arm D against arm T, for example) are not a ranking.
 - **10 of the 48 held-out tiles were cut from a source image that also gave a development tile**, overlapping it by
-  13-87% of the tile. On the other 38 tiles the first-draft scores are higher and the gains from revision smaller: Opus
-  0.705 to 0.724 (arm T), Sonnet 0.699 to 0.705 (arm D) and 0.711-0.716 (gold set), Haiku 0.645 to 0.684 (Opus editor)
-  (`results/public_test/scores/setB_scores_no_shared_image.csv`). The model rankings do not change.
-- **Agents reached about, not above, the dataset's human figure.** The best held-out accuracy is about 6 points below the
-  78% two-annotator agreement (measured by the dataset authors on 200 images, not on these tiles) and 11 points below the
-  patch ceiling. Part of the remaining error may be the reference itself: editors shown reference labels found the same
-  look-alike classes labelled both ways on different tiles. This was not tested.
+  13-87% of the tile. On the other 38 tiles the unedited scores are higher and most gains are smaller: Opus
+  0.718 to 0.744 (arm T), Sonnet 0.710 to 0.718 (arm D) and 0.722 (gold examples), Haiku 0.634 to 0.694 (Opus
+  editor with gold examples) (`setB_scores_fill_in_no_shared_image.csv` and `setB_gold_fewshot_overlap_check.csv` in
+  `results/public_test/scores/`). The model rankings do not change.
+- **The reference may have errors of its own.** Editors shown reference labels found the same look-alike classes labelled both ways
+  on different tiles, so part of the remaining error may be the reference itself. This was not tested.
 - **Rules move boundaries; they do not sharpen sight.** After the first revision, each new rule about two look-alike
   classes (agriculture and rangeland, developed land and road) removed the mistakes it was written from and added the
   opposite ones. Area in clearly mislabelled patches stayed at 13.5-14.5% over three revised guidelines.

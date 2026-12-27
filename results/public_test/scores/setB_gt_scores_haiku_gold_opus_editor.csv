@@ -1,0 +1,4 @@
+labels,pixel_accuracy,mean_iou,iou_BARE,iou_RANGE,iou_DEV,iou_ROAD,iou_TREE,iou_WATER,iou_AGRI,iou_BUILD,pixels
+patch ceiling (majority true class per patch),0.8305,0.7253,0.652,0.655,0.614,0.552,0.684,0.863,0.957,0.825,12535182
+hboG1,0.6956,0.541,0.245,0.367,0.423,0.463,0.558,0.806,0.719,0.747,12534641
+hboG1r,0.6932,0.5387,0.245,0.364,0.427,0.454,0.569,0.814,0.693,0.743,12534641

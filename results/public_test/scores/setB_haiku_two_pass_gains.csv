@@ -1,0 +1,15 @@
+guideline,minus,difference_points_mean_of_two_passes,tile_ci95_low,tile_ci95_high,run_noise_sd_of_difference
+"S1, Haiku editor",first draft,0.49,-1.84,3.67,0.7
+"S1, Opus editor",first draft,3.71,0.26,7.71,0.7
+"T1, Haiku editor",first draft,1.45,-2.24,5.52,0.7
+"T1, Opus editor",first draft,3.06,0.34,6.4,0.7
+random gold,first draft,4.78,1.89,8.32,0.7
+"D1, Haiku editor",first draft,1.34,-1.5,4.47,0.7
+"D1, Opus editor",first draft,5.81,2.12,9.99,0.7
+Opus T2 guideline,first draft,6.02,2.65,10.1,0.7
+"S1, Opus editor","S1, Haiku editor",3.22,0.51,6.04,0.7
+"T1, Opus editor","T1, Haiku editor",1.62,-0.31,3.84,0.7
+"D1, Opus editor","D1, Haiku editor",4.48,0.48,8.64,0.7
+random gold,"D1, Opus editor",-1.03,-3.1,1.19,0.7
+Opus T2 guideline,"D1, Opus editor",0.21,-1.21,1.81,0.7
+random gold,"S1, Opus editor",1.07,-0.67,2.94,0.7

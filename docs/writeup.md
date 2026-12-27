@@ -10,26 +10,32 @@ superpixels and SAM 3 object masks) cuts each 512 px tile into numbered patches.
 a written guideline while looking at the plain tile, the outlined tile and a wider view. Two labellers work blind to
 each other, and a table of where they disagree is given to an editor agent that rewrites the guideline as ordered
 decision tests. On 48 held-out OpenEarthMap tiles, scored against the dataset's labels only after all labelling, one
-revision raised Opus labellers' pixel accuracy from 0.698 to 0.714-0.723 and mean IoU from 0.528 to 0.542-0.588,
-depending on the evidence the editor saw. A second revision changed nothing measurable. Sonnet labellers rose from 0.682
-to 0.708 (0.717-0.720 when the editor also saw eight tiles with reference labels). With Haiku labellers, a revision
-written by an Opus editor raised accuracy from 0.632 to 0.682, and one written by a Haiku editor from the same evidence
-did not raise it (0.636). The best results are about 6 points below the 78% pixel agreement that the dataset's authors
-report between two human annotators, and 11 points below the best score the patches allow (0.831). Accuracy was about
-halved on patches where two blind labellers disagreed. At API list prices a labelling pass cost about $0.25 a tile with
-Opus, $0.12 with Sonnet and $0.03 with Haiku. Each cell of the experiment is a single run. Ten of the 48 held-out tiles
-share a source image with a development tile, and on the other 38 the gains from revision are smaller (Opus +1.9 points,
-Sonnet arm D +0.6). In a private case study on 0.3 m coastal aerial mosaics, the same process labelled 448 tiles. Two
-blind agents agreed on the parent class of 94.9-97.8% of the area in four tests, and a model trained with the agent labels scored mean
-IoU 0.661 against 0.612 without them.
+revision raised Opus labellers' pixel accuracy from 0.709 to 0.730-0.743 and mean IoU from 0.543 to 0.590-0.617,
+depending on the evidence the editor saw. A second revision changed nothing measurable. Sonnet labellers rose from 0.707
+to 0.712-0.721 and Haiku labellers from 0.628 to 0.633-0.642, gains not clear of zero. The best score the patches allow is 0.831.
+
+Most of the gain came from settling one convention that the class definitions leave open: bare ground between buildings
+counts as developed space, not bare land. With those two classes scored as one, the gains of Opus and Sonnet fall to 0.4
+points or less. Every edit made from Opus labellers' disagreements settled it without reference labels. Edits made
+from Haiku labellers' disagreements mostly did not, and there it helped to show the editor eight tiles with reference
+labels: Haiku reached 0.676 with a Haiku editor and 0.694 with an Opus editor. Once a guideline held the convention, showing
+the same tiles to the labellers added nothing.
+
+Accuracy was about halved on patches where two blind labellers disagreed. At API list prices a labelling pass cost about
+$0.25 a tile with Opus, $0.12 with Sonnet and $0.03 with Haiku. Most cells of the experiment are single runs; repeated
+Haiku passes with one guideline differed by about 1 point (section 4.9). Ten of the 48 held-out tiles share a source image
+with a development tile (section 4.7). In a private case study on 0.3 m coastal aerial mosaics, the same process labelled 448
+tiles. Two blind agents agreed on the parent class of 94.9-97.8% of the area in four tests, and a model trained with the
+agent labels scored mean IoU 0.661 against 0.612 without them.
 
 ## 1. Background
 
 Dense labels for aerial imagery are slow to draw by hand, and the people who draw them disagree. The OpenEarthMap
 benchmark (Xia, Yokoya, Adriano and Broni-Bediako, WACV 2023) measured this for its own labels. "The accuracy of human
 annotations is evaluated by having two different people labeling 200 images twice", and "the percentage of pixels that
-were labeled as the same class in the two different annotations by different people is 78%". That figure is the human
-reference used here. It was measured on the authors' 200 images, not on the tiles of this test.
+were labeled as the same class in the two different annotations by different people is 78%". That figure is
+agreement between two people, not accuracy, so scores here are not compared with it. It was measured on the authors' 200
+images, not on the tiles of this test.
 
 The process separates two jobs that hand labelling combines: drawing a boundary and naming what is inside it.
 Class-agnostic segmentation models such as SAM 2.1 and SAM 3 (Meta) draw boundaries well but name nothing. Multimodal
@@ -138,7 +144,45 @@ prompts exceed 100,000 tokens are priced at the long-prompt rate.
 
 ### 4.1 Held-out accuracy
 
-Pixel accuracy / mean IoU on the 48 held-out tiles, one labelling pass per cell (`results/public_test/scores/`):
+Pixel accuracy / mean IoU on the 48 held-out tiles. Values separated by commas are separate labelling passes with the same
+guideline. Opus and Sonnet are from the rerun of 2026-12-27. Haiku combines that rerun with the original test's pass where
+there was one (`setB_gt_scores_fill_in.csv`, `setB_gt_scores_haiku*.csv` and `setB_gt_scores_repeat_edits_fewshot.csv` in
+`results/public_test/scores/`). The editor is the labelling model unless Opus is named, and guidelines were revised once
+unless the row says twice. Gold examples are the eight tiles of the random gold set, shown with their reference labels:
+
+| Guideline | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| No editing: published class definitions | 0.709 / 0.543 | 0.707 / 0.541 | 0.632, 0.633, 0.623 / 0.473, 0.476, 0.463 |
+| Arm S: one labeller's notes | 0.730 / 0.592 | 0.712 / 0.543 | 0.634, 0.632 / 0.471, 0.470 |
+| Arm T: disagreement table only | 0.743 / 0.590 | 0.721 / 0.557 | 0.646, 0.639 / 0.481, 0.467 |
+| Arm D: both labellers' notes + table | 0.740 / 0.617 | 0.721 / 0.564 | 0.636, 0.647 / 0.472, 0.475 |
+| Opus's arm T guideline, revised twice | 0.746 / 0.600 | 0.738 / 0.594 | 0.693, 0.684 / 0.530, 0.532 |
+| Gold examples: editor only | 0.745 / 0.627 | 0.729 / 0.570 | 0.670, 0.681 / 0.502, 0.511 |
+| Gold examples: editor only (editor is Opus) | 0.745 / 0.627 | 0.728 / 0.588 | 0.696, 0.693 / 0.541, 0.539 |
+| Gold examples: labellers only with no editing | 0.736 / 0.584 | 0.721 / 0.557 | 0.646, 0.660 / 0.485, 0.491 |
+| Gold examples: editor and labellers (editor is Opus) | 0.737 / 0.609 | 0.727 / 0.586 | 0.684, 0.696 / 0.534, 0.536 |
+| Patch ceiling | 0.831 / 0.725 | | |
+
+![Held-out pixel accuracy and mean IoU per guideline and labeller](figures/heldout_scores.png)
+
+One revision without gold examples raised Opus by 2.1 to 3.4 points and Sonnet by 0.5 to 1.5. Of these six gains, only that
+of Opus arm T is clear of zero over tiles (+3.4, 95% interval 1.5 to 5.5). The three Haiku revisions gained 0.5 to 1.5
+points, all within noise (section 4.9). Arm S was the weakest arm for all three labellers. Sonnet and Haiku did better with
+Opus's twice-revised guideline than with any revision of their own that used no gold examples: +3.1 points over the first
+draft for Sonnet (0.6 to 6.2) and +6.0 for Haiku (2.7 to 10.1).
+
+Most of the Opus gain in mean IoU came from one class. Bare-land IoU went from 0.09 with the first draft to 0.41 with arm S,
+0.31 with arm T and 0.52 with arm D. Developed space went from 0.33 to 0.44-0.46.
+
+Gold examples helped Haiku most: +4.8 points when its own editor saw them (1.9 to 8.3) and +6.6 with an Opus editor (3.0 to
+10.9). Once an Opus editor had seen them, showing them to the labellers too added nothing: -0.8 points for Opus (-2.8 to
+0.5), -0.1 for Sonnet (-0.6 to 0.3) and -0.5 for Haiku (-1.7 to 0.7). Section 4.11 covers examples shown to the labellers
+alone. Opus had the highest accuracy in every row. Intervals are from a paired bootstrap over tiles and do not cover
+run-to-run spread; Opus and Sonnet have one pass per cell.
+
+**Original test.** Sections 4.2 to 4.7 use the labelling runs of the original test. Its scores are below, one pass per cell
+unless marked. The Opus guidelines had two rounds of revision here. The labellers were run in a different setup, so for
+Opus and Sonnet these scores should not be compared with the table above:
 
 | Guideline | Opus | Sonnet | Haiku |
 |---|---|---|---|
@@ -151,9 +195,7 @@ Pixel accuracy / mean IoU on the 48 held-out tiles, one labelling pass per cell 
 | Arm D + mistake-driven gold set (two passes) | | 0.712, 0.718 / 0.585, 0.556 | |
 | Patch ceiling | 0.831 / 0.725 | | |
 
-![Held-out pixel accuracy and mean IoU per guideline and labeller](figures/heldout_scores.png)
-
-Every revised guideline scored above its first draft in accuracy. The Haiku-edited one was above by only 0.4 points,
+In these runs, every revised guideline scored above its first draft in accuracy. The Haiku-edited one was above by only 0.4 points,
 with mean IoU unchanged. Almost all of the Opus gain came from
 one class. Bare-land IoU went from 0.10 with the first draft to 0.46 with arm T and 0.44 with arm D2. Developed space
 went from 0.32 to 0.46. Rangeland and agriculture fell slightly (0.45 to 0.41, 0.72 to 0.69).
@@ -214,7 +256,10 @@ rangeland on one gold tile and the reverse on three others. These observations a
 
 ### 4.5 Who edits, who labels
 
-With Haiku labelling, the editor decided the result. The Haiku editor's revision left held-out accuracy where it was
+This section reports the original test, with one edit per editor. Repeated edits did not reproduce the advantage of the
+Opus editor (section 4.10).
+
+With Haiku labelling, the two edits gave different results. The Haiku editor's revision left held-out accuracy where it was
 (0.632 to 0.636) and lowered agreement between the two labellers from 0.830 to 0.820. The Opus editor, reading the same
 notes and table, raised accuracy to 0.682 and agreement to 0.848. Held-out IoU for developed space went 0.19, 0.30,
 0.37 (first draft, Haiku editor, Opus editor) and for bare land 0.05, 0.06, 0.18. A guideline also carried across
@@ -269,6 +314,157 @@ arm D +0.6, Sonnet with a gold set +1.2 to +2.1, Haiku with the Opus editor +3.9
 most accurate labeller under each guideline. The guidelines were written from labelling rounds on development tiles that cover parts of the same images, which
 is consistent with the larger gains on the shared tiles. The finding that one revision helps still holds for Opus and Haiku, but the Sonnet arm D gain on unseen
 images is within the 0.35-0.58 point spread between repeated Sonnet passes.
+
+### 4.8 One revision against two, on held-out tiles
+
+In the original test the Opus round 1 guidelines were scored on development tiles only, so the comparison of one
+revision with two had no held-out evidence. On 2026-12-27 the first draft and all six Opus guidelines (D1, S1, T1, D2,
+S2, T2) were each used for one new pass over the 48 held-out tiles, with the Opus version current on that date
+(`results/public_test/scores/setB_gt_scores_fill_in.csv`, `setB_fill_in_differences.csv`). Pixel accuracy / mean IoU;
+the first draft scored 0.709 / 0.543:
+
+| Arm | One revision | Two revisions | Accuracy change, points (95% interval) |
+|---|---|---|---|
+| D | 0.740 / 0.617 | 0.729 / 0.589 | -1.1 (-3.2 to 0.4) |
+| S | 0.730 / 0.592 | 0.727 / 0.566 | -0.3 (-2.1 to 2.3) |
+| T | 0.743 / 0.590 | 0.746 / 0.600 | +0.3 (-0.3 to 1.0) |
+
+The first revision added 2.1 to 3.4 points. The second added nothing measurable in any arm. Most of the arm D drop comes
+from one tile (T045); without it the change is -0.3 points. Intervals are from a paired bootstrap over tiles and do not
+cover run-to-run spread, since each cell is one pass. These passes are compared with each other and not with the original
+test, because the labellers were run in a different setup and the model version may differ.
+
+This may depend on the dataset. OpenEarthMap has eight broad classes with short published definitions, and one round of
+disagreement may be enough to settle most of what they leave open. A dataset with more or finer classes, or with a
+more detailed first guideline, could need more rounds or fewer.
+
+### 4.9 Run-to-run noise, Haiku labellers
+
+On 2026-12-27 every guideline used by Haiku labellers on the held-out tiles was given two passes: the three revised
+guidelines of the original test (one original pass and one new pass each), and the first draft and five further
+guidelines (two new passes each). The five are arms S and T, each edited once by Haiku and once by Opus, and a Haiku edit
+that also saw the random gold set. Second-pass labellers could not see the first pass. Pixel accuracy
+(`results/public_test/scores/setB_haiku_noise_pairs.csv`); the gain is over the first draft, both averaged over two
+passes (`setB_haiku_two_pass_gains.csv`):
+
+| Guideline | Pass 1 | Pass 2 | Same code, by patch | Gain, points (95% interval) |
+|---|---|---|---|---|
+| First draft | 0.633 | 0.623 | 0.824 | |
+| Arm D, Haiku editor (pass 1 original) | 0.636 | 0.647 | 0.826 | +1.3 (-1.5 to 4.5) |
+| Arm D, Opus editor (pass 1 original) | 0.682 | 0.691 | 0.850 | +5.8 (2.1 to 10.0) |
+| Arm S, Haiku editor | 0.634 | 0.632 | 0.841 | +0.5 (-1.8 to 3.7) |
+| Arm S, Opus editor | 0.673 | 0.657 | 0.841 | +3.7 (0.3 to 7.7) |
+| Arm T, Haiku editor | 0.646 | 0.639 | 0.822 | +1.5 (-2.2 to 5.5) |
+| Arm T, Opus editor | 0.655 | 0.662 | 0.843 | +3.1 (0.3 to 6.4) |
+| Random gold set, Haiku editor | 0.670 | 0.681 | 0.833 | +4.8 (1.9 to 8.3) |
+| Opus T2 guideline (pass 1 original) | 0.693 | 0.684 | 0.849 | +6.0 (2.7 to 10.1) |
+
+The two passes differed by 0.2 to 1.7 points. That gives a standard deviation of 0.70 points for one pass, and 1.0 for the
+difference between two single passes, so a gap under about 2 points between single Haiku passes is within noise. The
+intervals are from a paired bootstrap over tiles and do not include this noise.
+
+Each of these guidelines written by Opus beat the first draft. Without a gold set, none written by Haiku clearly did. But
+each row is one edit, and section 4.10 shows that the arm D result for the Opus editor does not repeat. With the gold
+set, the Haiku editor came level with the original Opus edit of arm D (-1.0, -3.1 to 1.2).
+
+This is the noise of Haiku labellers with the guideline held fixed. It was not measured for Opus, and Sonnet has only the
+two gold-set pairs.
+
+### 4.10 Repeated edits from the same evidence
+
+The arm D edit for Haiku labellers was repeated four times with an Opus editor and four times with a Haiku editor. Each
+editor had the same first draft, notes, table and task sheet as in the original test. Each new guideline was used for one
+Haiku pass over the 48 held-out tiles (`results/public_test/scores/setB_gt_scores_repeat_edits_fewshot.csv`,
+`setB_repeat_edits_fewshot_differences.csv`). "DEV as BARE" is the share of all scored area that the reference calls
+developed space and the labels call bare land:
+
+| Guideline | Held-out accuracy | Mean | DEV as BARE |
+|---|---|---|---|
+| First draft (two passes) | 0.633, 0.623 | 0.628 | 4.6% |
+| Haiku editor, original edit (two passes) | 0.636, 0.647 | 0.641 | 3.4% |
+| Haiku editor, four new edits | 0.657, 0.651, 0.620, 0.634 | 0.641 | 3.5% |
+| Opus editor, original edit (two passes) | 0.682, 0.691 | 0.686 | 0.4% |
+| Opus editor, four new edits | 0.640, 0.629, 0.629, 0.618 | 0.629 | 5.5% |
+| Haiku editor with the gold set (two passes) | 0.670, 0.681 | 0.676 | 2.0% |
+| Opus editor with the gold set (two passes) | 0.696, 0.693 | 0.694 | 0.1% |
+
+![Haiku labelling: repeated edits and three uses of the gold set](figures/editor_repeats.png)
+
+The new Opus edits did not beat the first draft (+0.1 points, 95% interval -2.3 to 2.8) or the new Haiku edits (-1.2, -2.7
+to 0.4). The original Opus edit was 5.7 points above them (2.6 to 9.0). Most of that gap comes from one rule. The
+reference counts bare, trodden earth inside a settlement as developed space. The original edit said so. All four new Opus
+edits sent most of it to bare land, a fair reading of the published definitions but not the dataset's convention. If bare
+land and developed space are scored as one class, the original edit leads the new ones by 0.6 points instead of 5.7.
+The evidence shows that labellers disagree about such ground, but not which code the dataset uses.
+
+The gold set shows it. With it, the Opus editor scored 6.5 points above its four new edits without it (3.3 to 10.1), and
+the Haiku editor 3.5 above its own (2.1 to 5.1). With the gold set, the Opus editor was 1.9 points ahead of the Haiku
+editor, which is not clear (-0.1 to 3.9). The Opus version may also differ between the original edit and the new ones, so
+part of the change could be the model and not chance.
+
+### 4.11 Gold tiles shown to the labellers
+
+In every pass above, labellers saw only the guideline. Here the labellers themselves were shown the eight tiles of the
+random gold set as worked examples, each with its reference picture, numbered patches and the true code of every patch
+(`prompts/LABELLER_TASK_FEWSHOT.md`). The guideline was the first draft. Pixel accuracy on the 48 held-out tiles, all from
+the rerun of 2026-12-27; Opus and Sonnet have one pass per cell, and Haiku is the mean of two:
+
+| Labeller | First draft | First draft + examples | Gain, points (95% interval) | Own editor, arm D | Own editor + gold set |
+|---|---|---|---|---|---|
+| Opus | 0.709 | 0.736 | +2.7 (0.7 to 5.2) | 0.740 | 0.745 |
+| Sonnet | 0.707 | 0.721 | +1.5 (-0.1 to 3.4) | 0.721 | 0.729 |
+| Haiku | 0.628 | 0.653 | +2.5 (0.6 to 4.8) | 0.641 | 0.676 |
+
+The Haiku arm D cell is the original edit; its four repeats have the same mean.
+
+Examples helped Opus and Haiku, and the gain for Sonnet is not clear. For Opus and Sonnet the result is about that of one
+ordinary revision. For no labeller did examples beat giving the same tiles to the editor: the difference was -0.9 points
+for Opus and -0.8 for Sonnet, both within noise, and -2.3 for Haiku (-4.5 to -0.4). Added to the original Opus edit of
+arm D, examples changed nothing for Haiku (0.686 with and without). An editor reads the gold set once, while labellers
+read it again in every batch. Some Haiku labellers reported that they had not opened every example file.
+
+### 4.12 One convention explains most of the gain
+
+The dataset counts bare ground between buildings (yards, courtyards, empty lots) as developed space. Its published
+definitions do not settle this: they list "compacted soil" under developed space and "earthen materials" under bare land.
+With the first draft, labellers called developed space bare land on 3.2% of the area (Opus), 2.0% (Sonnet) and 4.6%
+(Haiku). The opposite error was at most 0.13% in any pass. Scoring the two classes as one removes the question
+(`scripts/convention_check.py`, `results/public_test/scores/setB_dev_bare_merged_gains.csv`). Gain over the first draft, in
+points of pixel accuracy:
+
+| Setup | 8 classes (95% interval) | Developed and bare merged (95% interval) |
+|---|---|---|
+| Opus, own editor, arm D | +3.1 (-0.5 to 6.8) | -0.1 (-2.9 to 2.6) |
+| Opus, own editor + gold examples | +3.6 (-0.1 to 7.2) | +0.4 (-2.4 to 3.1) |
+| Opus, examples to labellers | +2.7 (0.7 to 5.2) | -0.1 (-0.5 to 0.3) |
+| Sonnet, own editor, arm D | +1.5 (-0.1 to 3.4) | -0.1 (-0.8 to 0.6) |
+| Sonnet, own editor + gold examples | +2.3 (-0.1 to 5.1) | +0.3 (-0.8 to 1.5) |
+| Sonnet, examples to labellers | +1.5 (-0.1 to 3.4) | +0.4 (-0.4 to 1.1) |
+| Haiku, own editor + gold examples | +4.8 (1.9 to 8.3) | +2.2 (0.1 to 5.4) |
+| Haiku, Opus editor + gold examples | +6.6 (3.0 to 10.9) | +2.2 (0.2 to 5.3) |
+| Haiku, examples to labellers | +2.5 (0.6 to 4.8) | +1.1 (-0.3 to 2.9) |
+
+For Opus and Sonnet almost nothing else changed. For Haiku about 2 points remain with gold examples, not traced further.
+
+Whether an editor settled the convention without reference labels depended on whose disagreements it read. Share of the
+area where developed space was called bare land, for edits without gold examples (`setB_dev_bare_error.csv`; two passes of
+one guideline are averaged):
+
+| Editor | Opus labellers' evidence | Sonnet labellers' evidence | Haiku labellers' evidence |
+|---|---|---|---|
+| None (first draft) | 3.2% | 2.0% | 4.6% |
+| Opus | 0.0% (D), 0.2% (S), 0.5% (T) | 0.1% (D) | 0.4% (D), 5.2-6.1% (D, four repeats), 1.3% (S), 3.1% (T) |
+| Sonnet | | 0.5% (D), 1.3% (S), 0.3% (T) | |
+| Haiku | 0.2% (D) | | 3.4% (D), 2.0-5.3% (D, four repeats), 4.9% (S), 2.6% (T) |
+
+All four edits of Opus evidence settled it, the Haiku editor's included. The labellers' notes suggest why. An Opus
+labeller wrote "used DEV (compacted soil) in town cores, BARE for open plots at the settlement edge", while a Haiku labeller
+wrote "Called BARE for sandy/earth yards". The notes were not analysed systematically, and arm T worked for Opus and Sonnet
+without any. With gold examples, an Opus editor brought the error to about 0.1% or less for every labeller; the Haiku editor only to 2.0%.
+
+Most of these are single edits, and only arm D from Haiku evidence was repeated. The original Opus edits may come from an
+older Opus version than the later ones. The definitions held a hint of the answer here; a convention with no hint in them could
+not be inferred this way.
 
 ## 5. Case study: private 0.3 m coastal aerial mosaics
 
@@ -330,17 +526,25 @@ on 77% of patches, about the same as their agreement with the person.
 and that two labellers resolve differently. In this test those were bare earth inside built-up land, paved ground off
 the carriageway, and water against shadow. A second Opus revision changed nothing measurable. In arm S it lost the
 bare-land gain again: held-out bare-land IoU was 0.11 with S2. The gain is about 2 points of accuracy on all held-out
-tiles and smaller on images the editors had not seen (section 4.7).
+tiles and smaller on images the editors had not seen (section 4.7). A later rerun that scored both rounds on the held-out
+tiles agrees: the second revision changed accuracy by -1.1 to +0.3 points, within noise in every arm (section 4.8). This
+is one dataset, and the number of useful rounds may differ on others.
 
 **The table carries most of the signal.** For both Opus and Sonnet, the editor reading one labeller's notes (arm S) did
 worst. For Opus, the table alone (arm T) matched the table with notes (arm D). For Sonnet, arm D was ahead. These gaps
 are about 1 point in single runs and do not rank D against T. The cheaper arm writes no notes and was about 1 M tokens a
 pass cheaper.
 
-**The editor matters more than the labeller.** Editing is one short job per round, and labelling is nearly all of the
-cost. The Haiku result (no gain with a Haiku editor, 5 points with an Opus editor, both from the same evidence) argues
-for putting the strongest model on the guideline whatever labels. Guidelines also carried across labellers. Sonnet and
-Haiku did as well or better with the Opus-written T2 guideline than with their own.
+**The guideline does the work, and mostly through one rule.** What revision added for Opus and Sonnet was the rule that bare
+ground between buildings is developed space (section 4.12). Gold examples and disagreement are two ways for the editor to
+find such a rule. Strong labellers' disagreements were enough. Haiku labellers' were not: five Opus edits of the same
+evidence scored from 0.618 to 0.686, and only one found the rule. Eight tiles with reference labels made an Opus edit reach
+0.694. Once the rule was written down, showing the examples to the labellers as well added nothing (section 4.1).
+
+This suggests two routes to a cheap labeller. Either show the editor a few gold examples, or let a strong model label the first
+round and hand its guideline down. Haiku scored 0.693-0.696 the first way with an Opus editor and 0.684-0.693 the second. The
+size of these gains belongs to this dataset. Another would gain about as much as its own definitions leave open. The guideline
+does not replace the labeller: with gold-informed Opus edits, Haiku reached 0.694, Sonnet 0.728 and Opus 0.745.
 
 **Rules move boundaries.** After the first revision, the remaining error sat on boundaries between classes that look
 alike at this resolution: agriculture and rangeland, developed space and road, rangeland and tree. Each new rule fixed
@@ -355,15 +559,17 @@ stays flat, as it did for Sonnet arm S, so it is not a stopping rule on its own.
 more often than the two human annotators did. The measures are not like for like, because agents share patches and a
 guideline.
 
-**Against the human figure.** The best held-out accuracy (0.723 for Opus arm T; 0.724 on the 38 unshared tiles) is
-about 6 points below the 78% two-annotator agreement and 11 below the patch ceiling. Agents reached roughly the level of
-one human labeller measured against another, not above it, at about $0.03-0.25 a tile and a few minutes a batch.
+**Against the ceiling.** The best held-out accuracy (0.746, Opus with its twice-revised arm T guideline) is about 8 points below the
+best score the patches allow, at about $0.03-0.25 a tile depending on the labeller and a few minutes a batch.
 
 ## 7. Limitations
 
-- **Single runs.** Every cell is one labelling pass after one editor run. Run-to-run spread was measured only where a
-  guideline was used twice (the two Sonnet gold-set guidelines: passes 0.35 and 0.58 points apart). Differences of about
-  1 point are not rankings.
+- **Mostly single runs.** Most held-out cells are one labelling pass, and most guidelines are one editor run. With the
+  guideline held fixed, two passes differed by 0.2 to 1.7 points for Haiku (section 4.9) and by 0.35 and 0.58 points for
+  Sonnet (two guidelines). This was not measured for Opus labellers on the held-out tiles. Edits were repeated only for
+  arm D with Haiku labellers, where the original Opus edit was far from its repeats (section 4.10). The other guidelines,
+  including Opus T2 and both gold-set edits for Haiku, are single edits and could be as unrepresentative. Differences of
+  about 1 point are not rankings.
 - **Shared source images.** Ten held-out tiles overlap development tiles from the same image (section 4.7). On the
   other 38 the revision gains are smaller.
 - **Small samples.** 47 development and 48 held-out tiles, one crop per region, from one dataset of 0.25-0.5 m imagery.
@@ -371,11 +577,12 @@ one human labeller measured against another, not above it, at about $0.03-0.25 a
   tested here. In the case study at 0.1 m, a cap of 120 patches per tile mixed bushes and soil in one patch and cost
   about 6% of pixels (project log).
 - **Reference quality.** One annotation per tile. The authors' per-class disagreement was not checked.
-- **Model versions.** The labellers and editors were Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. Other versions will
-  give other numbers.
-- **Not all combinations were run.** The Opus-editor result was not repeated with Sonnet labellers. Sonnet ran one
-  round, Haiku only arm D. The Haiku and Sonnet editors did not look at tile pictures, except the Sonnet gold-set
-  editors.
+- **Model versions.** In the original test the labellers and editors were Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The
+  rerun of 2026-12-27 (sections 4.1 and 4.8 to 4.12) used the versions current on that date in a different setup, and its exact
+  versions, token counts and costs were not logged. Opus and Sonnet scored 1.1 and 2.5 points higher there with the same
+  first draft, so scores of the two runs should not be compared for those models.
+- **Not all combinations were run.** Sonnet and Haiku labellers ran one revision round. In the original test Haiku ran
+  only arm D, and the Haiku and Sonnet editors did not look at tile pictures, except the Sonnet gold-set editors.
 - **Prices.** Costs are token counts priced at list prices recorded on one date. The runs were made on a subscription.
 - **Execution path.** Only labelling through Claude Code subagents was tested. No API runner was built.
 - **Case study.** Its figures cannot be checked by readers. The downstream model result and the transfer results are

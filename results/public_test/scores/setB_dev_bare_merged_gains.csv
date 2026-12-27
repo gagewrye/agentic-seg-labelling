@@ -1,0 +1,21 @@
+setup_minus_first_draft,classes,gain_points,ci95_low,ci95_high
+"Opus, own editor + gold",8 classes,3.57,-0.06,7.24
+"Opus, own editor + gold",DEV and BARE merged,0.38,-2.4,3.05
+"Opus, examples to labellers",8 classes,2.7,0.73,5.22
+"Opus, examples to labellers",DEV and BARE merged,-0.06,-0.5,0.33
+"Opus, own editor, arm D",8 classes,3.11,-0.48,6.75
+"Opus, own editor, arm D",DEV and BARE merged,-0.06,-2.85,2.64
+"Sonnet, own editor + gold",8 classes,2.25,-0.12,5.05
+"Sonnet, own editor + gold",DEV and BARE merged,0.34,-0.78,1.52
+"Sonnet, Opus editor + gold",8 classes,2.19,0.26,4.57
+"Sonnet, Opus editor + gold",DEV and BARE merged,0.28,-0.49,1.04
+"Sonnet, examples to labellers",8 classes,1.49,-0.08,3.39
+"Sonnet, examples to labellers",DEV and BARE merged,0.39,-0.35,1.08
+"Sonnet, own editor, arm D",8 classes,1.48,-0.15,3.38
+"Sonnet, own editor, arm D",DEV and BARE merged,-0.06,-0.76,0.61
+"Haiku, own editor + gold",8 classes,4.78,1.89,8.32
+"Haiku, own editor + gold",DEV and BARE merged,2.21,0.1,5.35
+"Haiku, Opus editor + gold",8 classes,6.64,3.02,10.91
+"Haiku, Opus editor + gold",DEV and BARE merged,2.23,0.19,5.25
+"Haiku, examples to labellers",8 classes,2.5,0.56,4.77
+"Haiku, examples to labellers",DEV and BARE merged,1.07,-0.27,2.86

@@ -1,0 +1,148 @@
+tiles,setup,minus,value,ci95_low,ci95_high
+all 48,Opus draft,,0.7091,,
+all 48,Opus few-shot,,0.7361,,
+all 48,Opus own edit D,,0.7402,,
+all 48,Opus edit + gold,,0.7448,,
+all 48,Sonnet draft,,0.7065,,
+all 48,Sonnet few-shot,,0.7215,,
+all 48,Sonnet own edit D,,0.7213,,
+all 48,Sonnet edit + gold,,0.729,,
+all 48,Haiku draft,,0.6279,,
+all 48,Haiku few-shot,,0.6529,,
+all 48,Haiku own edit + gold,,0.6758,,
+all 48,"Haiku, Opus edit + gold",,0.6944,,
+all 48,Opus edit + gold + few-shot,,0.7369,,
+all 48,"Sonnet, Opus edit + gold",,0.7284,,
+all 48,"Sonnet, Opus edit + gold + few-shot",,0.7273,,
+all 48,"Haiku, Opus edit + gold + few-shot",,0.6899,,
+all 48,"Haiku, original Opus edit",,0.6861,,
+all 48,"Haiku, original Opus edit + few-shot",,0.6859,,
+all 48,"Haiku, fresh Opus edits",,0.629,,
+all 48,"Haiku, fresh Haiku edits",,0.6406,,
+all 48,Opus few-shot,Opus draft,2.7,0.73,5.22
+all 48,Sonnet few-shot,Sonnet draft,1.49,-0.08,3.39
+all 48,Haiku few-shot,Haiku draft,2.5,0.56,4.77
+all 48,Opus few-shot,Opus edit + gold,-0.87,-3.53,1.99
+all 48,Sonnet few-shot,Sonnet edit + gold,-0.75,-2.84,0.86
+all 48,Haiku few-shot,Haiku own edit + gold,-2.29,-4.46,-0.35
+all 48,Haiku few-shot,"Haiku, Opus edit + gold",-4.15,-7.0,-1.6
+all 48,Opus few-shot,Sonnet few-shot,1.46,-0.21,3.52
+all 48,Opus edit + gold,Opus draft,3.57,-0.06,7.24
+all 48,Opus edit + gold,Opus own edit D,0.46,-0.24,1.17
+all 48,Sonnet edit + gold,Sonnet draft,2.25,-0.12,5.05
+all 48,Haiku own edit + gold,Haiku draft,4.78,1.89,8.32
+all 48,"Haiku, Opus edit + gold",Haiku draft,6.64,3.02,10.91
+all 48,"Haiku, Opus edit + gold",Haiku own edit + gold,1.86,-0.11,3.93
+all 48,"Haiku, Opus edit + gold","Haiku, fresh Opus edits",6.54,3.31,10.06
+all 48,Haiku own edit + gold,"Haiku, fresh Haiku edits",3.52,2.07,5.06
+all 48,"Haiku, original Opus edit","Haiku, fresh Opus edits",5.71,2.59,8.98
+all 48,"Haiku, original Opus edit + few-shot","Haiku, original Opus edit",-0.02,-1.68,1.71
+all 48,Opus edit + gold + few-shot,Opus edit + gold,-0.79,-2.81,0.48
+all 48,Opus edit + gold + few-shot,Opus few-shot,0.09,-2.37,1.89
+all 48,Opus edit + gold + few-shot,Opus draft,2.78,-0.5,6.0
+all 48,"Sonnet, Opus edit + gold + few-shot","Sonnet, Opus edit + gold",-0.11,-0.55,0.32
+all 48,"Sonnet, Opus edit + gold + few-shot",Sonnet few-shot,0.58,-0.63,2.45
+all 48,"Sonnet, Opus edit + gold + few-shot",Sonnet draft,2.08,0.13,4.43
+all 48,"Haiku, Opus edit + gold + few-shot","Haiku, Opus edit + gold",-0.45,-1.73,0.74
+all 48,"Haiku, Opus edit + gold + few-shot",Haiku few-shot,3.7,1.31,6.29
+all 48,"Haiku, Opus edit + gold + few-shot",Haiku draft,6.2,2.76,10.21
+all 48,"Sonnet, Opus edit + gold",Sonnet draft,2.19,0.26,4.57
+all 48,"Sonnet, Opus edit + gold",Sonnet edit + gold,-0.06,-1.04,0.98
+without gold overlap,Opus draft,,0.71,,
+without gold overlap,Opus few-shot,,0.7379,,
+without gold overlap,Opus own edit D,,0.7429,,
+without gold overlap,Opus edit + gold,,0.7473,,
+without gold overlap,Sonnet draft,,0.7075,,
+without gold overlap,Sonnet few-shot,,0.7227,,
+without gold overlap,Sonnet own edit D,,0.7234,,
+without gold overlap,Sonnet edit + gold,,0.7315,,
+without gold overlap,Haiku draft,,0.6275,,
+without gold overlap,Haiku few-shot,,0.6531,,
+without gold overlap,Haiku own edit + gold,,0.6771,,
+without gold overlap,"Haiku, Opus edit + gold",,0.6954,,
+without gold overlap,Opus edit + gold + few-shot,,0.7383,,
+without gold overlap,"Sonnet, Opus edit + gold",,0.7306,,
+without gold overlap,"Sonnet, Opus edit + gold + few-shot",,0.7291,,
+without gold overlap,"Haiku, Opus edit + gold + few-shot",,0.6915,,
+without gold overlap,"Haiku, original Opus edit",,0.6885,,
+without gold overlap,"Haiku, original Opus edit + few-shot",,0.6875,,
+without gold overlap,"Haiku, fresh Opus edits",,0.6282,,
+without gold overlap,"Haiku, fresh Haiku edits",,0.6402,,
+without gold overlap,Opus few-shot,Opus draft,2.79,0.75,5.45
+without gold overlap,Sonnet few-shot,Sonnet draft,1.52,-0.11,3.58
+without gold overlap,Haiku few-shot,Haiku draft,2.56,0.56,4.86
+without gold overlap,Opus few-shot,Opus edit + gold,-0.94,-3.72,2.03
+without gold overlap,Sonnet few-shot,Sonnet edit + gold,-0.88,-3.06,0.76
+without gold overlap,Haiku few-shot,Haiku own edit + gold,-2.39,-4.67,-0.4
+without gold overlap,Haiku few-shot,"Haiku, Opus edit + gold",-4.23,-7.23,-1.56
+without gold overlap,Opus few-shot,Sonnet few-shot,1.53,-0.24,3.7
+without gold overlap,Opus edit + gold,Opus draft,3.73,-0.09,7.63
+without gold overlap,Opus edit + gold,Opus own edit D,0.44,-0.28,1.19
+without gold overlap,Sonnet edit + gold,Sonnet draft,2.4,0.02,5.34
+without gold overlap,Haiku own edit + gold,Haiku draft,4.96,1.99,8.66
+without gold overlap,"Haiku, Opus edit + gold",Haiku draft,6.79,3.04,11.12
+without gold overlap,"Haiku, Opus edit + gold",Haiku own edit + gold,1.83,-0.18,3.99
+without gold overlap,"Haiku, Opus edit + gold","Haiku, fresh Opus edits",6.72,3.35,10.3
+without gold overlap,Haiku own edit + gold,"Haiku, fresh Haiku edits",3.69,2.21,5.29
+without gold overlap,"Haiku, original Opus edit","Haiku, fresh Opus edits",6.03,2.87,9.43
+without gold overlap,"Haiku, original Opus edit + few-shot","Haiku, original Opus edit",-0.1,-1.83,1.66
+without gold overlap,Opus edit + gold + few-shot,Opus edit + gold,-0.9,-3.01,0.41
+without gold overlap,Opus edit + gold + few-shot,Opus few-shot,0.04,-2.55,1.95
+without gold overlap,Opus edit + gold + few-shot,Opus draft,2.83,-0.65,6.26
+without gold overlap,"Sonnet, Opus edit + gold + few-shot","Sonnet, Opus edit + gold",-0.14,-0.59,0.29
+without gold overlap,"Sonnet, Opus edit + gold + few-shot",Sonnet few-shot,0.65,-0.62,2.63
+without gold overlap,"Sonnet, Opus edit + gold + few-shot",Sonnet draft,2.17,0.14,4.67
+without gold overlap,"Haiku, Opus edit + gold + few-shot","Haiku, Opus edit + gold",-0.39,-1.71,0.86
+without gold overlap,"Haiku, Opus edit + gold + few-shot",Haiku few-shot,3.84,1.39,6.59
+without gold overlap,"Haiku, Opus edit + gold + few-shot",Haiku draft,6.4,2.87,10.5
+without gold overlap,"Sonnet, Opus edit + gold",Sonnet draft,2.31,0.25,4.84
+without gold overlap,"Sonnet, Opus edit + gold",Sonnet edit + gold,-0.09,-1.12,0.97
+"38, no shared image",Opus draft,,0.7178,,
+"38, no shared image",Opus few-shot,,0.7381,,
+"38, no shared image",Opus own edit D,,0.7436,,
+"38, no shared image",Opus edit + gold,,0.7466,,
+"38, no shared image",Sonnet draft,,0.71,,
+"38, no shared image",Sonnet few-shot,,0.7168,,
+"38, no shared image",Sonnet own edit D,,0.7182,,
+"38, no shared image",Sonnet edit + gold,,0.7224,,
+"38, no shared image",Haiku draft,,0.6338,,
+"38, no shared image",Haiku few-shot,,0.6572,,
+"38, no shared image",Haiku own edit + gold,,0.6709,,
+"38, no shared image","Haiku, Opus edit + gold",,0.6937,,
+"38, no shared image",Opus edit + gold + few-shot,,0.7353,,
+"38, no shared image","Sonnet, Opus edit + gold",,0.7262,,
+"38, no shared image","Sonnet, Opus edit + gold + few-shot",,0.7244,,
+"38, no shared image","Haiku, Opus edit + gold + few-shot",,0.6928,,
+"38, no shared image","Haiku, original Opus edit",,0.6871,,
+"38, no shared image","Haiku, original Opus edit + few-shot",,0.6866,,
+"38, no shared image","Haiku, fresh Opus edits",,0.6388,,
+"38, no shared image","Haiku, fresh Haiku edits",,0.6416,,
+"38, no shared image",Opus few-shot,Opus draft,2.03,0.0,4.9
+"38, no shared image",Sonnet few-shot,Sonnet draft,0.67,-0.64,2.3
+"38, no shared image",Haiku few-shot,Haiku draft,2.34,0.5,4.57
+"38, no shared image",Opus few-shot,Opus edit + gold,-0.85,-4.21,2.7
+"38, no shared image",Sonnet few-shot,Sonnet edit + gold,-0.56,-3.05,1.28
+"38, no shared image",Haiku few-shot,Haiku own edit + gold,-1.37,-3.57,0.54
+"38, no shared image",Haiku few-shot,"Haiku, Opus edit + gold",-3.66,-6.92,-0.79
+"38, no shared image",Opus few-shot,Sonnet few-shot,2.14,0.09,4.64
+"38, no shared image",Opus edit + gold,Opus draft,2.88,-1.48,7.32
+"38, no shared image",Opus edit + gold,Opus own edit D,0.3,-0.55,1.21
+"38, no shared image",Sonnet edit + gold,Sonnet draft,1.24,-0.96,3.94
+"38, no shared image",Haiku own edit + gold,Haiku draft,3.71,0.65,7.74
+"38, no shared image","Haiku, Opus edit + gold",Haiku draft,6.0,1.97,10.92
+"38, no shared image","Haiku, Opus edit + gold",Haiku own edit + gold,2.29,-0.02,4.76
+"38, no shared image","Haiku, Opus edit + gold","Haiku, fresh Opus edits",5.5,1.89,9.62
+"38, no shared image",Haiku own edit + gold,"Haiku, fresh Haiku edits",2.92,1.51,4.49
+"38, no shared image","Haiku, original Opus edit","Haiku, fresh Opus edits",4.84,1.43,8.71
+"38, no shared image","Haiku, original Opus edit + few-shot","Haiku, original Opus edit",-0.06,-2.06,2.06
+"38, no shared image",Opus edit + gold + few-shot,Opus edit + gold,-1.14,-3.66,0.43
+"38, no shared image",Opus edit + gold + few-shot,Opus few-shot,-0.29,-3.39,1.93
+"38, no shared image",Opus edit + gold + few-shot,Opus draft,1.74,-2.14,5.49
+"38, no shared image","Sonnet, Opus edit + gold + few-shot","Sonnet, Opus edit + gold",-0.17,-0.69,0.36
+"38, no shared image","Sonnet, Opus edit + gold + few-shot",Sonnet few-shot,0.77,-0.73,3.1
+"38, no shared image","Sonnet, Opus edit + gold + few-shot",Sonnet draft,1.44,-0.52,3.89
+"38, no shared image","Haiku, Opus edit + gold + few-shot","Haiku, Opus edit + gold",-0.1,-1.63,1.31
+"38, no shared image","Haiku, Opus edit + gold + few-shot",Haiku few-shot,3.56,0.9,6.45
+"38, no shared image","Haiku, Opus edit + gold + few-shot",Haiku draft,5.9,2.16,10.39
+"38, no shared image","Sonnet, Opus edit + gold",Sonnet draft,1.61,-0.38,4.07
+"38, no shared image","Sonnet, Opus edit + gold",Sonnet edit + gold,0.38,-0.68,1.5

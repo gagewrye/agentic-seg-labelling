@@ -1,6 +1,5 @@
 """Charts of docs/figures/ from the tables in results/. usage: python scripts/make_figures.py
-Every number drawn here is read from a csv in results/; nothing is typed in by hand except the dataset authors' 78%
-two-annotator figure (a reference line, from the OpenEarthMap paper)."""
+Every number drawn here is read from a csv in results/; nothing is typed in by hand."""
 import csv
 from pathlib import Path
 
@@ -9,10 +8,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
+from grouped_dots import grouped_dots
+
 R = Path(__file__).resolve().parents[1] / "results"; OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"; OUT.mkdir(parents=True, exist_ok=True)
 MODEL = {"Opus": "#257de0", "Sonnet": "#f47230", "Haiku": "#00b894"}
 INK, INK2, GRID, GREY = "#191919", "#666666", "#e6e6e6", "#b5b5b5"
-HUMAN = 0.78                       # OpenEarthMap paper: same class on 78% of pixels when two people labelled 200 images
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GREY, "axes.labelcolor": INK2, "text.color": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})
 
@@ -44,35 +44,22 @@ A = scores("setA_gt_scores_opus.csv", "setA_gt_scores_sonnet.csv", "setA_gt_scor
 CEIL_B = B["patch ceiling (majority true class per patch)"]
 
 # ---- 1. held-out accuracy and mean IoU by guideline and labeller model
-ROWS = [("First draft (published class definitions)", [("Opus", ["bv0"]), ("Sonnet", ["sbv0"]), ("Haiku", ["hbv0"])]),
-        ("Arm D: editor read both labellers' notes + table", [("Opus", ["bD2"]), ("Sonnet", ["sbD1"]), ("Haiku", ["hbD1"])]),
-        ("Arm S: editor read one labeller's notes", [("Opus", ["bS2"]), ("Sonnet", ["sbS1"])]),
-        ("Arm T: editor read the disagreement table only", [("Opus", ["bT2"]), ("Sonnet", ["sbT1"])]),
-        ("Opus arm T guideline, other labellers", [("Sonnet", ["sboT2"]), ("Haiku", ["hboT2"])]),
-        ("Arm D, Haiku notes and table, Opus editor", [("Haiku", ["hboD1"])]),
-        ("Arm D + random gold set (2 passes)", [("Sonnet", ["sbG1a", "sbG1b"])]),
-        ("Arm D + mistake-driven gold set (2 passes)", [("Sonnet", ["sbC1a", "sbC1b"])])]
-fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.6), sharey=True, gridspec_kw=dict(wspace=0.08))
-for j, (ax, title, lim, ref) in enumerate(zip(axs, ["Pixel accuracy", "Mean IoU (8 classes)"], [(0.60, 0.86), (0.44, 0.76)],
-                                              [(HUMAN, "two people\nagree 0.78"), None])):
-    for i, (lab, pts) in enumerate(ROWS):
-        y = len(ROWS) - 1 - i
-        for m, ss in pts:
-            for s in ss:
-                ax.plot(B[s][j], y, "o", ms=8, color=MODEL[m], mec="white", mew=1.5, zorder=4)
-    c = CEIL_B[j]; ax.axvline(c, color=INK2, lw=1.2, ls=(0, (6, 4)), zorder=2)
-    ax.text(c, len(ROWS) - 0.45, f"patch ceiling\n{c:.3f}", ha="center", va="bottom", fontsize=8, color=INK2)
-    if ref:
-        ax.axvline(ref[0], color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2); ax.text(ref[0], len(ROWS) - 0.45, ref[1], ha="center", va="bottom", fontsize=8, color=INK2)
-    ax.set_xlim(*lim); ax.xaxis.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0)
-    ax.set_title(title, loc="left", fontsize=10.5, fontweight="bold", pad=34)
-    for y in range(len(ROWS)):
-        ax.axhline(y, color=GRID, lw=0.6, zorder=0)
-axs[0].set_yticks(range(len(ROWS))); axs[0].set_yticklabels([r[0] for r in ROWS][::-1]); axs[0].spines["left"].set_visible(False); axs[1].spines["left"].set_visible(False)
-for m, c in MODEL.items():
-    axs[0].plot([], [], "o", ms=8, color=c, mec="white", label=f"{m} labelling")
-axs[0].legend(frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(-0.9, -0.08), fontsize=9)
-fig.suptitle("Held-out tiles (48, never used to revise a guideline): one labelling pass per point", x=0.01, ha="left", y=1.12, fontsize=11.5, fontweight="bold")
+# Opus and Sonnet: the rerun of 2026-12-27 only. Haiku: the original test's pass where there is one, plus the rerun's passes of the same guideline.
+RERUN = scores(*(f"setB_gt_scores_{f}.csv" for f in ("fill_in", "haiku_repeat", "haiku_gold_opus_editor", "repeat_edits_fewshot")))
+GROUPS = [("No editing", [("Published class definitions only", {"Opus": ["bv0n"], "Sonnet": ["sbv0n"], "Haiku": ["hbv0", "hbv0n", "hbv0r"]})]),
+          ("Editor revised guidelines", [
+              ("One labeller's notes (arm S)", {"Opus": ["bS1n"], "Sonnet": ["sbS1n"], "Haiku": ["hbS1", "hbS1r"]}),
+              ("Disagreement table only (arm T)", {"Opus": ["bT1n"], "Sonnet": ["sbT1n"], "Haiku": ["hbT1", "hbT1r"]}),
+              ("Both labellers' notes + disagreement table (arm D)", {"Opus": ["bD1n"], "Sonnet": ["sbD1n"], "Haiku": ["hbD1", "hbD1r"]})]),
+          ("Opus's guideline given to other models", [("Opus edited from the disagreement table (arm T)", {"Sonnet": ["sboT2n"], "Haiku": ["hboT2", "hboT2r"]})]),
+          ("Gold examples added. Who saw them:", [
+              ("Editor only", {"Opus": ["bG1n"], "Sonnet": ["sbG1n"], "Haiku": ["hbG1", "hbG1r"]}),
+              ("Editor only (editor is Opus)", {"Opus": ["bG1n"], "Sonnet": ["sboG1n"], "Haiku": ["hboG1", "hboG1r"]}),
+              ("Labellers only with no editing", {"Opus": ["bv0x"], "Sonnet": ["sbv0x"], "Haiku": ["hbv0x", "hbv0xr"]}),
+              ("Editor and labellers (editor is Opus)", {"Opus": ["bG1x"], "Sonnet": ["sboG1x"], "Haiku": ["hboG1x", "hboG1xr"]})])]
+fig = grouped_dots(GROUPS, {**RERUN, **B}, CEIL_B, MODEL, "Held-out scores by type of test (48 tiles, one labelling pass per point)",
+                   "Gold examples are 8 tiles shown with their correct labels. The editor is the labelling model unless Opus is named.\n"
+                   "Guidelines were edited once, except Opus's guideline given to other models (twice).", 6.0)
 save(fig, "heldout_scores.png")
 
 # ---- 2. development tiles: agreement of two blind labellers against their accuracy
@@ -121,23 +108,22 @@ ax.xaxis.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True); ax.tick_param
 ax.set_title("Cost of one labelling pass, every pass of the public test", loc="left", fontsize=11, fontweight="bold")
 save(fig, "cost_per_pass.png")
 
-PTS = [("Opus", "bv0", "first draft"), ("Opus", "bT2", "own arm T guideline"), ("Sonnet", "sbv0", "first draft"), ("Sonnet", "sbD1", "own arm D guideline"),
-       ("Sonnet", "sboT2", "Opus arm T guideline"), ("Sonnet", "sbG1b", "arm D + gold set"), ("Haiku", "hbv0", "first draft"),
-       ("Haiku", "hbD1", "Haiku-edited guideline"), ("Haiku", "hboD1", "Opus-edited guideline"), ("Haiku", "hboT2", "Opus arm T guideline")]
-OFF = {"bv0": (7, -10), "sbv0": (7, -10), "sbD1": (7, 3), "sboT2": (-104, 4), "sbG1b": (-84, 2), "hbD1": (7, 2), "hboD1": (7, -8), "hboT2": (7, 3), "bT2": (7, 3), "hbv0": (7, -11)}
+PTS = [("Opus", "bv0", "no editing"), ("Opus", "bT2", "edited by Opus"), ("Sonnet", "sbv0", "no editing"), ("Sonnet", "sbD1", "edited by Sonnet"),
+       ("Sonnet", "sboT2", "edited by Opus"), ("Sonnet", "sbG1b", "edited by Sonnet,\neditor saw gold tiles"), ("Haiku", "hbv0", "no editing"),
+       ("Haiku", "hbD1", "edited by Haiku"), ("Haiku", "hboT2", "edited by Opus")]
+OFF = {"bv0": (7, -10), "sbv0": (7, -10), "sbD1": (7, 3), "sboT2": (-72, -8), "sbG1b": (-106, -4), "hbD1": (7, 2), "hboT2": (7, 3), "bT2": (7, 3), "hbv0": (7, -11)}
 fig, ax = plt.subplots(figsize=(7.4, 4.4))
 for m, s, lab in PTS:
     x = cost[s][1] / 48; y = B[s][0]
     ax.plot(x, y, "o", ms=8, color=MODEL[m], mec="white", mew=1.5, zorder=4)
     ax.annotate(lab, (x, y), xytext=OFF.get(s, (7, -3)), textcoords="offset points", fontsize=8, color=INK2)
-ax.axhline(HUMAN, color=INK2, lw=1.2, ls=(0, (1, 2))); ax.text(0.0205, HUMAN + 0.002, "two people, 0.78", fontsize=8, color=INK2, va="bottom")
 ax.set_xscale("log"); ax.set_xlim(0.02, 0.4); ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); ax.set_xticks([0.025, 0.05, 0.1, 0.2, 0.4]); ax.set_xticklabels(["\\$0.025", "\\$0.05", "\\$0.10", "\\$0.20", "\\$0.40"])
-ax.set_ylim(0.62, 0.79); ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0)
+ax.set_ylim(0.62, 0.74); ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0)
 for m, c in MODEL.items():
     ax.plot([], [], "o", ms=8, color=c, mec="white", label=f"{m} labelling")
 ax.legend(frameon=False, loc="lower right", fontsize=9)
 ax.set_xlabel("Labelling cost per tile (API list price, log scale)"); ax.set_ylabel("Pixel accuracy, held-out tiles")
-ax.set_title("Accuracy against labelling cost (one pass per point)", loc="left", fontsize=11, fontweight="bold")
+ax.set_title("Accuracy against labelling cost, by who edited the guideline", loc="left", fontsize=11, fontweight="bold")
 save(fig, "accuracy_vs_cost.png")
 
 # ---- 5. per-class IoU on held-out tiles, Opus first draft against the Opus arm T guideline

@@ -1,0 +1,44 @@
+labels,labeller,evidence_from,editor,arm,pixel_accuracy,pixel_accuracy_dev_bare_merged,dev_called_bare_pct_of_area,bare_called_dev_pct_of_area
+bv0n,Opus,,,first draft,0.7091,0.7411,3.2,0.0
+bD1n,Opus,Opus,Opus,D,0.7402,0.7404,0.02,0.0
+bS1n,Opus,Opus,Opus,S,0.7299,0.7315,0.16,0.0
+bT1n,Opus,Opus,Opus,T,0.7427,0.7474,0.46,0.0
+bohD1,Opus,Opus,Haiku,D,0.7292,0.7309,0.17,0.0
+bG1n,Opus,Opus,Opus,D + gold,0.7448,0.7449,0.0,0.01
+bv0x,Opus,,,"first draft, examples to labellers",0.7361,0.7405,0.44,0.0
+sbv0n,Sonnet,,,first draft,0.7065,0.727,2.04,0.0
+sbD1n,Sonnet,Sonnet,Sonnet,D,0.7213,0.7264,0.5,0.0
+sbS1n,Sonnet,Sonnet,Sonnet,S,0.7118,0.7246,1.28,0.0
+sbT1n,Sonnet,Sonnet,Sonnet,T,0.7209,0.7235,0.26,0.0
+sboD1n,Sonnet,Sonnet,Opus,D,0.7278,0.7283,0.05,0.0
+sbG1n,Sonnet,Sonnet,Sonnet,D + gold,0.729,0.7304,0.01,0.13
+sboG1n,Sonnet,Sonnet,Opus,D + gold,0.7284,0.7298,0.01,0.13
+sbv0x,Sonnet,,,"first draft, examples to labellers",0.7215,0.7309,0.94,0.0
+hbv0n,Haiku,,,first draft,0.6326,0.6788,4.63,0.0
+hbv0r,Haiku,,,first draft,0.6233,0.6681,4.48,0.0
+hbv0x,Haiku,,,"first draft, examples to labellers",0.6457,0.6791,3.33,0.0
+hbv0xr,Haiku,,,"first draft, examples to labellers",0.6601,0.6894,2.93,0.0
+hbD1,Haiku,Haiku,Haiku,D,0.636,0.6721,3.61,0.0
+hbD1r,Haiku,Haiku,Haiku,D,0.6466,0.678,3.14,0.0
+hbD1b,Haiku,Haiku,Haiku,"D, repeat b",0.6571,0.6898,3.27,0.0
+hbD1c,Haiku,Haiku,Haiku,"D, repeat c",0.6514,0.6717,2.04,0.0
+hbD1d,Haiku,Haiku,Haiku,"D, repeat d",0.62,0.6731,5.31,0.0
+hbD1e,Haiku,Haiku,Haiku,"D, repeat e",0.6338,0.6672,3.33,0.0
+hbS1,Haiku,Haiku,Haiku,S,0.6337,0.6808,4.71,0.0
+hbS1r,Haiku,Haiku,Haiku,S,0.6319,0.6827,5.08,0.0
+hbT1,Haiku,Haiku,Haiku,T,0.6463,0.675,2.88,0.0
+hbT1r,Haiku,Haiku,Haiku,T,0.6385,0.6622,2.37,0.0
+hbG1,Haiku,Haiku,Haiku,D + gold,0.6701,0.6907,2.06,0.0
+hbG1r,Haiku,Haiku,Haiku,D + gold,0.6814,0.7004,1.9,0.0
+hboD1,Haiku,Haiku,Opus,D,0.6816,0.6896,0.8,0.0
+hboD1r,Haiku,Haiku,Opus,D,0.6905,0.6912,0.07,0.0
+hboD1b,Haiku,Haiku,Opus,"D, repeat b",0.6396,0.6912,5.16,0.0
+hboD1c,Haiku,Haiku,Opus,"D, repeat c",0.6292,0.6826,5.34,0.0
+hboD1d,Haiku,Haiku,Opus,"D, repeat d",0.6294,0.6839,5.45,0.0
+hboD1e,Haiku,Haiku,Opus,"D, repeat e",0.6179,0.6785,6.07,0.0
+hboS1,Haiku,Haiku,Opus,S,0.6734,0.6865,1.31,0.0
+hboS1r,Haiku,Haiku,Opus,S,0.6567,0.6691,1.24,0.0
+hboT1,Haiku,Haiku,Opus,T,0.6552,0.6881,3.29,0.0
+hboT1r,Haiku,Haiku,Opus,T,0.6619,0.6908,2.89,0.0
+hboG1,Haiku,Haiku,Opus,D + gold,0.6956,0.6969,0.13,0.0
+hboG1r,Haiku,Haiku,Opus,D + gold,0.6932,0.6947,0.14,0.01

@@ -1,0 +1,10 @@
+guideline,pass1,pass2,setup,accuracy1,accuracy2,difference_points,mean_accuracy,same_code_by_patch,same_code_by_area,accuracy_where_agree,accuracy_where_differ
+first draft,hbv0n,hbv0r,same,0.6326,0.6233,-0.92,0.6279,0.824,0.876,0.6663,0.3944
+"S1, Haiku editor",hbS1,hbS1r,same,0.6337,0.6319,-0.18,0.6328,0.841,0.893,0.6723,0.3115
+"S1, Opus editor",hboS1,hboS1r,same,0.6734,0.6567,-1.67,0.6651,0.841,0.878,0.7083,0.4243
+"T1, Haiku editor",hbT1,hbT1r,same,0.6463,0.6385,-0.78,0.6424,0.822,0.863,0.6924,0.3563
+"T1, Opus editor",hboT1,hboT1r,same,0.6552,0.6619,0.67,0.6585,0.843,0.888,0.6991,0.307
+random gold,hbG1,hbG1r,same,0.6701,0.6814,1.13,0.6758,0.833,0.88,0.7197,0.3093
+"D1, Haiku editor",hbD1,hbD1r,original vs rerun,0.636,0.6466,1.06,0.6413,0.826,0.874,0.6821,0.3166
+"D1, Opus editor",hboD1,hboD1r,original vs rerun,0.6816,0.6905,0.89,0.6861,0.85,0.89,0.7255,0.3288
+Opus T2 guideline,hboT2,hboT2r,original vs rerun,0.6929,0.6835,-0.94,0.6882,0.849,0.892,0.7255,0.4226

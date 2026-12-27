@@ -1,0 +1,2 @@
+guideline,pass1,pass2,setup,accuracy1,accuracy2,difference_points,mean_accuracy,same_code_by_patch,same_code_by_area,accuracy_where_agree,accuracy_where_differ
+"random gold, Opus editor",hboG1,hboG1r,same,0.6956,0.6932,-0.25,0.6944,0.852,0.905,0.7273,0.3937

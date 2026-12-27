@@ -51,5 +51,5 @@ The task sheets and every guideline version of the test are in `prompts/openeart
    python -m pipeline score -c examples/openearthmap/config_heldout.yaml bv0 bT2 --tiles-file work/heldout_no_shared.txt --name opus_no_shared
    ```
 
-Expect differences from the published numbers: each cell of the test is one run of stochastic agents, and the
-run-to-run spread was not measured. Two Sonnet passes with the same guideline differed by 0.35 and 0.58 points of accuracy (gold-set guidelines).
+Expect differences from the published numbers: most cells of the test are one run of stochastic agents. Two Haiku
+passes with the same guideline differed by 0.2 to 1.7 points of accuracy, and two Sonnet passes by 0.35 and 0.58 points.

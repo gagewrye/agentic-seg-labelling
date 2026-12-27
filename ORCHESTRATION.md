@@ -155,12 +155,13 @@ used for that kind of revision.
 
 | Role | Recommendation | Evidence (public test, held-out tiles, pixel accuracy) |
 |---|---|---|
-| Editor | Opus | Haiku labellers: Opus-edited guideline 0.682, Haiku-edited 0.636, first draft 0.632 |
-| Labeller, best accuracy | Opus with its own revised guideline | 0.723 (arm T), $0.25 a tile |
-| Labeller, half the price | Sonnet with an Opus-written guideline, or Sonnet with a gold set | 0.706 and 0.717 / 0.720, about $0.12 a tile |
-| Labeller, lowest price | Haiku with an Opus-written guideline | 0.693 (Opus first draft: 0.698), about $0.03 a tile; check its files closely |
+| Editor | Opus, shown a few gold examples when the first round was labelled by a weak model | Haiku labellers: 0.694 with an Opus editor and gold examples, 0.676 with a Haiku editor and gold examples, 0.628 with no editing. Without gold examples, five Opus edits of the same evidence gave 0.618-0.686 |
+| Labeller, best accuracy | Opus with its own revised guideline | 0.743 (arm T, one revision), about $0.25 a tile |
+| Labeller, half the price | Sonnet with an Opus-written guideline, or Sonnet with a gold set | 0.738 and 0.729, about $0.12 a tile |
+| Labeller, lowest price | Haiku with an Opus-written guideline | 0.684-0.693 (Opus first draft: 0.709), about $0.03 a tile; check its files closely |
 
-All single runs; differences of about 1 point are within run-to-run noise that was not measured.
+Opus and Sonnet are single runs. Two Haiku passes with one guideline differed by 0.2 to 1.7 points, so differences of about 1
+point are within noise.
 
 ## Costs to plan for
 

@@ -7,6 +7,7 @@ subagent gets a one-paragraph prompt that names a sheet and the files (forms in 
 |---|---|---|
 | `LABELLER_TASK.md` | labeller in a development round: labels a batch, writes up to 4 notes on unsettled cases | public test, all D and S rounds |
 | `LABELLER_TASK_NOFEEDBACK.md` | labeller who writes no notes: arm T rounds and every held-out pass | public test |
+| `LABELLER_TASK_FEWSHOT.md` | labeller who is also shown the eight gold tiles as worked examples | public test, rerun of 2026-12-27 |
 | `LABELLER_TASK_BLIND.md` | blind second labeller when hints include a model prior and auto pre-labels: both are hidden | private case study (calibration rounds) |
 | `LABELLER_TASK_PRODUCTION.md` | production labeller: sees the model prior and the auto pre-labels and may override them | private case study (production run) |
 | `EDITOR_TASK.md` | guideline editor; full feedback (arm D), table only (arm T) or one labeller's notes (arm S), by what the prompt names | public test |
@@ -36,6 +37,21 @@ All start from `GUIDE_v0.md`, the dataset's published class definitions and noth
 | `GUIDE_sC1.md` | Sonnet | Sonnet | arm D evidence + a gold set of 8 tiles chosen for the labellers' joint mistakes |
 | `GUIDE_hD1.md` | Haiku | Haiku | Haiku labellers' notes and table |
 | `GUIDE_hoD1.md` | Haiku | Opus | the same Haiku notes and table |
+
+Written for the rerun of 2026-12-27:
+
+| Guideline | Labellers | Editor | Evidence the editor read |
+|---|---|---|---|
+| `GUIDE_hD1b.md` to `GUIDE_hD1e.md` | Haiku | Haiku | four repeats of the `hD1` edit |
+| `GUIDE_hoD1b.md` to `GUIDE_hoD1e.md` | Haiku | Opus | four repeats of the `hoD1` edit |
+| `GUIDE_hS1.md`, `GUIDE_hT1.md` | Haiku | Haiku | as S and T |
+| `GUIDE_hoS1.md`, `GUIDE_hoT1.md` | Haiku | Opus | as S and T |
+| `GUIDE_ohD1.md` | Opus | Haiku | Opus labellers' notes and table |
+| `GUIDE_soD1.md` | Sonnet | Opus | Sonnet labellers' notes and table |
+| `GUIDE_oG1.md` | Opus | Opus | arm D evidence + the random gold set of 8 tiles |
+| `GUIDE_soG1.md` | Sonnet | Opus | arm D evidence + the same gold set |
+| `GUIDE_hG1.md` | Haiku | Haiku | arm D evidence + the same gold set |
+| `GUIDE_hoG1.md` | Haiku | Opus | arm D evidence + the same gold set |
 
 Reading `GUIDE_v0.md` against `GUIDE_T1.md` and `GUIDE_T2.md` shows what a guideline gains in one round: a definitions
 table becomes a table plus 70 to 90 lines of ordered tests (roof against paving, road against other paved ground, earth
