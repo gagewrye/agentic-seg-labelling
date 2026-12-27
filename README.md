@@ -4,15 +4,14 @@ Label pixels in an image using SAM and LLM agents.
 
 Given a reference labelling guideline, agents can run in parallel, label data, flag potential mistakes or points of confusion, and refine the guideline.
 
-On a public test with hidden reference
-labels (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.723 pixel accuracy to a hand labelled reference.
-Blind agreement between agent labelers (93%) was also much higher than agreement between human labelers (78%), indicating more consistent application of guidelines. 
+On a public test (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.723 pixel accuracy to a hand labelled reference.
+Blind agreement between agent labelers (90%) was also much higher than agreement between human labelers (78%), indicating more consistent (though not necessarily correct) application of guidelines. 
 Accuracy and agreement figures scaled with the strength of the reviewer and labeler models.
 
 
 ## Examples
 
-Held-out tiles, labelled once by Opus subagents with the guideline that Opus wrote from the disagreement table.
+Held-out tiles, labelled by Claude Opus 5.6.
 The agents saw the image, the numbered patches and a wider view. Eight tiles chosen to span the
 range of scores.
 
@@ -91,7 +90,7 @@ Recommendations:
 - **Put the strongest model on the guideline.** The editor does one short job per round
   and decided more than the labeller did: with Haiku labelling, an Opus-written revision gained 5 points of accuracy and
   a Haiku-written one from the same evidence actually made accuracy worse.
-- **Stronger models make better labellers** Opus scored 1.7 points above Sonnet and 3.0 above Haiku), and it was the most consistent (agreement on 0.90-0.92 of
+- **Stronger models make better labellers** Opus scored 1.7 points above Sonnet and 3.0 above Haiku, and it was the most consistent (agreement on 0.90-0.92 of
   patches, Sonnet 0.86-0.91, Haiku 0.82-0.85).
 - **Use agreement between two blind passes as a quality figure.** Accuracy was roughly halved
   on patches where two labellers disagreed.
