@@ -14,20 +14,14 @@ Accuracy and agreement figures scaled with the strength of the reviewer and labe
 
 Held-out tiles, labelled once by Opus subagents with the guideline that Opus wrote from the disagreement table.
 The agents saw the image, the numbered patches and a wider view. Eight tiles chosen to span the
-range of scores, including the two worst of the eight.
+range of scores.
 
 ![Four held-out tiles: image, SAM patches, agent labels, reference labels](docs/figures/examples_1.png)
 
 ![Four more held-out tiles, including two failures](docs/figures/examples_2.png)
 
-What the failures show. Rangeland and Agriculture classes are highly confusable, and
-revisions moved errors from one side to the other rather than removing them. 
-In the Christchurch tile the Opus labeller with the revised guideline called a large grass
-field agriculture and had 33% of the tile right; its first-draft pass, and the Sonnet and Haiku passes with the same
-revised guideline, had 92% right. One labeller's reading of one rule (the guideline counts mowing stripes as a sign
-of farming) moved most of a tile. In the Kagera tile every pass called the cultivated plots agriculture where the
-reference says rangeland. Patches also set the finest boundary a
-label can hold: thin roads and small crowns inside a larger patch are lost since SAM doesn't pick them up.
+What the failures show: Rangeland and Agriculture classes are highly confusable, and
+revisions to correct this moved errors from one side to the other rather than removing them. Thin roads and small crowns inside a larger patch are also lost since the SAM pipeline doesn't pick up thin/small structures well.
 
 ## How it works
 
