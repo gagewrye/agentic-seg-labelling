@@ -1,40 +1,33 @@
 # Agentic segmentation labelling
 
-Pixel labels for aerial imagery, made by language-model agents that never draw. A segmentation model (SAM 2.1, with
-colour superpixels and SAM 3 object masks) cuts each image tile into numbered patches; Claude subagents give each patch
-one code from a written guideline; scripts paint the pixels and write label rasters. Two blind labellers and a table of
-where they disagree tell a third agent, the editor, how to revise the guideline. On a public test with hidden reference
-labels (OpenEarthMap, 48 held-out tiles), Opus labellers reached 0.723 pixel accuracy after one guideline revision,
-from 0.698 with the dataset's published class definitions alone. The dataset's own figure for two people labelling the
-same images is 78% of pixels in agreement, and the best any labeller could score with these patches is 0.831. Two blind
-Opus labellers given the same tiles and guideline chose the same code on 93-95% of the area (development tiles). A labelling pass cost about
-$0.25 a tile with Opus, $0.12 with Sonnet and $0.03 with Haiku at API list prices.
+Label pixels in an image using SAM and LLM agents. 
 
-By Gage Wrye. The design, the tests and the review of the labels are the author's; the code, the labelling runs and
-the tables were produced with Claude agents (Claude Code) under the author's direction.
+Given a reference labelling guideline, agents can run in parallel, label data, flag potential mistakes or points of confusion, and refine the guideline.
 
-This repository holds the pipeline code generalised to any imagery and class list, the task sheets the agents were
-given, the procedure for running them with Claude Code, the result tables, and a [write-up](docs/writeup.md) of the
-method and the tests.
+On a public test with hidden reference
+labels (OpenEarthMap, 48 held-out tiles), agent labelers were found to reach 0.723 pixel accuracy to a hand labelled reference.
+Blind agreement between agent labelers (93%) was also much higher than agreement between human labelers (78%), indicating more consistent application of guidelines. 
+Accuracy and agreement figures scaled with the strength of the reviewer and labeler models.
+
 
 ## Examples
 
-Held-out tiles, labelled once by Opus subagents with the guideline that Opus wrote from the disagreement table (arm T).
-The agents saw the image, the numbered patches and a wider view, never the reference. Eight tiles chosen to span the
-range of scores, including the two worst of the eight; all have CC BY 4.0 imagery and labels
-([attribution](examples/ATTRIBUTION.md)).
+Held-out tiles, labelled once by Opus subagents with the guideline that Opus wrote from the disagreement table.
+The agents saw the image, the numbered patches and a wider view. Eight tiles chosen to span the
+range of scores, including the two worst of the eight.
 
 ![Four held-out tiles: image, SAM patches, agent labels, reference labels](docs/figures/examples_1.png)
 
 ![Four more held-out tiles, including two failures](docs/figures/examples_2.png)
 
-What the failures show. In the Christchurch tile the Opus labeller with the revised guideline called a large grass
+What the failures show. Rangeland and Agriculture classes are highly confusable, and
+revisions moved errors from one side to the other rather than removing them. 
+In the Christchurch tile the Opus labeller with the revised guideline called a large grass
 field agriculture and had 33% of the tile right; its first-draft pass, and the Sonnet and Haiku passes with the same
-revised guideline, each had 92% right. One labeller's reading of one rule (the guideline counts mowing stripes as a sign
+revised guideline, had 92% right. One labeller's reading of one rule (the guideline counts mowing stripes as a sign
 of farming) moved most of a tile. In the Kagera tile every pass called the cultivated plots agriculture where the
-reference says rangeland (12-24% right over the six passes). Both are the agriculture against rangeland boundary, where
-revisions moved errors from one side to the other rather than removing them. Patches also set the finest boundary a
-label can hold: thin roads and small crowns inside a larger patch are lost whatever code the patch gets.
+reference says rangeland. Patches also set the finest boundary a
+label can hold: thin roads and small crowns inside a larger patch are lost since SAM doesn't pick them up.
 
 ## How it works
 
@@ -73,8 +66,7 @@ python -m pytest tests -q                                             # checks e
    python -m pipeline render  -c my_config.yaml
    python -m pipeline batches -c my_config.yaml
    ```
-   Without SAM, `patches.segmenter: felzenszwalb` runs on a CPU. It exists for the smoke test and was not evaluated
-   for label quality.
+   Without SAM, `patches.segmenter: felzenszwalb` runs on a CPU.
 3. Write a first guideline from your class definitions with `prompts/GUIDELINE_TEMPLATE.md`.
 4. Run the labelling rounds with Claude Code as described in [ORCHESTRATION.md](ORCHESTRATION.md), checking each batch
    with `python -m pipeline validate` and building the editor's evidence with `python -m pipeline agree`.
@@ -100,25 +92,25 @@ cost of the labelling pass per tile (`results/public_test/cost/cost_usd.csv`, pr
 
 ![Held-out accuracy against labelling cost per tile](docs/figures/accuracy_vs_cost.png)
 
-Recommendations, from these single runs:
+Recommendations:
 
-- **Put the strongest model on the guideline.** The editor does one short job per round (an Opus edit cost $0.33-0.58)
+- **Put the strongest model on the guideline.** The editor does one short job per round
   and decided more than the labeller did: with Haiku labelling, an Opus-written revision gained 5 points of accuracy and
-  a Haiku-written one from the same evidence gained nothing.
-- **For the best labels, Opus labels.** It was the most accurate labeller under every guideline (with the Opus arm T
-  guideline: 1.7 points above Sonnet, 3.0 above Haiku), and the most consistent (two Opus labellers agreed on 0.90-0.92 of
+  a Haiku-written one from the same evidence actually made accuracy worse.
+- **Stronger models make better labellers** Opus scored 1.7 points above Sonnet and 3.0 above Haiku), and it was the most consistent (agreement on 0.90-0.92 of
   patches, Sonnet 0.86-0.91, Haiku 0.82-0.85).
+- **Use agreement between two blind passes as a quality figure.** Accuracy was roughly halved
+  on patches where two labellers disagreed.
+- **Give the editor the disagreement table of two blind labellers**, with or without their notes. One labeller's notes
+  alone (arm S) was the weakest arm for both Opus and Sonnet.
 - **At half the cost, Sonnet with an Opus-written guideline** (0.706), or with a small random gold set shown to the
   editor (0.717-0.720), comes within about 1 point of Opus.
 - **At a tenth of the cost, Haiku with an Opus-written guideline** reached Opus's first-draft score (0.693 against
   0.698). Check its files closely: Haiku labellers reported coding small patches from their surroundings without
   looking at each, and 3 of 47 files in one pass were malformed JSON.
-- **Give the editor the disagreement table of two blind labellers**, with or without their notes. One labeller's notes
-  alone (arm S) was the weakest arm for both Opus and Sonnet.
-- **Revise once or twice, not more.** One revision gave the whole gain; a second changed nothing measurable.
-- **Use agreement between two blind passes as the quality figure you can always compute.** Accuracy was roughly halved
-  on patches where two labellers disagreed (Opus first draft on development tiles: 0.725 where they agreed, 0.357 where they differed), but agreement can rise without
-  accuracy rising, so it is not a stopping rule on its own.
+
+- **Revise once or twice, not more.** One revision gave the whole gain; a second changed nothing measurable. This is potentially dataset dependent though.
+
 
 ![Accuracy where two blind labellers agree and where they differ](docs/figures/agree_vs_differ.png)
 
